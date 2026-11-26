@@ -1,0 +1,1773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Open: An Autobiography — Folio Book Report &amp; Visual Atlas</title>
+<style>
+  :root {
+    --paper: #f6f3eb;
+    --card: #fffdf8;
+    --ink: #1c2220;
+    --muted: #5b6460;
+    --line: #ddd5c7;
+    --ocean: #eaf1f4;
+    --land: #e2dbca;
+    --land-stroke: #c9bfa9;
+    --accent: #c85a32;
+    --accent-soft: #f5dfd5;
+    --accent2: #2c6e49;
+    --accent2-soft: #dcece2;
+    --gold: #c9942c;
+    --gold-soft: #f6ebd1;
+    --radius: 14px;
+    --shadow: 0 2px 12px rgba(28, 34, 32, 0.06);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    line-height: 1.52;
+    overflow-x: hidden;
+  }
+
+  .shell {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 0 20px 64px;
+  }
+
+  /* Sticky Top-Level Page Navigation (Underline Tabs — distinct from Atlas Lens pills) */
+  nav.section-nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(246, 243, 235, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+    margin: 0 -20px 22px;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .nav-brand {
+    font-family: Georgia, serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--ink);
+    padding: 12px 0;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+
+  .nav-tab {
+    border: 0;
+    border-bottom: 2.5px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 12px 11px 10px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .nav-tab:hover {
+    color: var(--ink);
+  }
+  .nav-tab.active {
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+    font-weight: 700;
+  }
+  .nav-count {
+    font-size: 10.5px;
+    font-weight: 700;
+    background: rgba(0, 0, 0, 0.06);
+    color: var(--muted);
+    padding: 1px 6px;
+    border-radius: 999px;
+  }
+  .nav-tab.active .nav-count {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  /* Overview Quick-Jump Cards */
+  .overview-jumps {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+    gap: 12px;
+    margin-top: 18px;
+  }
+
+  .jump-card {
+    text-align: left;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+  }
+  .jump-card:hover {
+    border-color: var(--ink);
+  }
+  .jump-card .jc-kicker {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .jump-card h3 {
+    margin: 0 0 4px;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    color: var(--ink);
+  }
+  .jump-card p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* Subordinate Lens Control Bar inside Map & Atlas */
+  .lens-subbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    padding: 8px 12px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+  .lens-subbar-label {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+
+  /* Editorial Header */
+  header.masthead {
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 18px;
+    margin-bottom: 20px;
+  }
+
+  .masthead-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  h1 {
+    margin: 0;
+    font-family: Georgia, "Iowan Old Style", Cambria, serif;
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+
+  .byline {
+    margin: 6px 0 0;
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  .telemetry {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+
+  .pill {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .pill b { color: var(--ink); }
+  .pill.verified {
+    background: var(--accent2-soft);
+    border-color: transparent;
+    color: var(--accent2);
+    font-weight: 700;
+  }
+
+  /* Executive Dossier (Book Report core) */
+  .dossier-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+  @media (max-width: 820px) {
+    .dossier-grid { grid-template-columns: 1fr; }
+  }
+
+  .dossier-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+  }
+
+  .dossier-label {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .dossier-card p {
+    margin: 0;
+    font-size: 14.5px;
+    color: var(--ink);
+  }
+
+  /* Atlas Lens Switcher */
+  .atlas-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .section-kicker {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    margin: 0;
+  }
+
+  .lens-switcher {
+    display: inline-flex;
+    background: #e9e3d6;
+    padding: 4px;
+    border-radius: 12px;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+
+  .lens-btn {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 13px;
+    padding: 8px 13px;
+    border-radius: 9px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .lens-btn .kbd {
+    font-size: 11px;
+    background: rgba(0, 0, 0, 0.08);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+  .lens-btn.active {
+    background: var(--card);
+    color: var(--ink);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.09);
+  }
+  .lens-btn.active .kbd {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  /* Shared Panels */
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+
+  .panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  .panel-head h3 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 18px;
+  }
+
+  .panel-sub {
+    margin: 0 0 14px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .btn-sm {
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .btn-sm:hover { background: #fff; border-color: var(--ink); }
+  .btn-sm.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  /* Lens 1: StoryMap */
+  .storymap-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 920px) {
+    .storymap-grid { grid-template-columns: 1fr; }
+  }
+
+  .map-box {
+    background: var(--ocean);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .bounds-badge {
+    position: absolute;
+    bottom: 6px;
+    left: 8px;
+    background: rgba(255, 253, 248, 0.92);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2px 8px;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  svg.atlas-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .story-stream {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 495px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+
+  .story-card {
+    text-align: left;
+    border: 1.5px solid var(--line);
+    background: var(--paper);
+    border-radius: 11px;
+    padding: 12px 13px;
+    cursor: pointer;
+  }
+  .story-card:hover { border-color: var(--accent); background: #fff; }
+  .story-card.active {
+    border-color: var(--ink);
+    background: #fff;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
+  }
+
+  .sc-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+  }
+
+  .cite-chip {
+    font-size: 10.5px;
+    font-weight: 700;
+    background: rgba(0, 0, 0, 0.06);
+    color: var(--muted);
+    padding: 2px 7px;
+    border-radius: 999px;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  .story-card h4 {
+    margin: 0 0 6px;
+    font-family: Georgia, serif;
+    font-size: 15.5px;
+  }
+
+  .story-card blockquote {
+    margin: 0 0 6px;
+    padding: 7px 10px;
+    background: var(--paper);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 7px 7px 0;
+    font-family: Georgia, serif;
+    font-size: 13px;
+  }
+
+  .story-card p {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  /* Lens 2: Theme Pulse & Book Pacing */
+  .pacing-strip {
+    display: flex;
+    gap: 2px;
+    height: 36px;
+    padding: 4px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+
+  .sec-bar {
+    border: 0;
+    padding: 0;
+    border-radius: 3px;
+    cursor: pointer;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .sec-bar.selected {
+    outline: 2px solid var(--ink);
+    outline-offset: 1px;
+    z-index: 2;
+  }
+
+  .theme-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .theme-row {
+    display: grid;
+    grid-template-columns: 200px 1fr 72px;
+    gap: 12px;
+    align-items: center;
+  }
+  @media (max-width: 720px) {
+    .theme-row { grid-template-columns: 1fr; gap: 6px; }
+  }
+
+  .theme-info strong { display: block; font-size: 13.5px; }
+  .theme-info span { font-size: 11.5px; color: var(--muted); }
+
+  .heat-strip {
+    display: flex;
+    gap: 2px;
+    height: 28px;
+    align-items: flex-end;
+    background: var(--paper);
+    border-radius: 7px;
+    padding: 3px 4px;
+    border: 1px solid var(--line);
+  }
+
+  .heat-cell {
+    flex: 1;
+    border-radius: 3px;
+    min-height: 3px;
+    cursor: pointer;
+  }
+
+  .theme-total {
+    text-align: right;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .section-readout {
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: var(--paper);
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    font-size: 13px;
+  }
+
+  /* Lens 3: Cast & Orbit */
+  .cast-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(290px, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .cast-grid { grid-template-columns: 1fr; }
+  }
+
+  .cast-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .cast-row {
+    text-align: left;
+    border: 1.5px solid var(--line);
+    background: var(--paper);
+    border-radius: 11px;
+    padding: 10px 12px;
+    cursor: pointer;
+    display: grid;
+    grid-template-columns: minmax(115px, 1.1fr) minmax(85px, 1.1fr) 54px;
+    gap: 10px;
+    align-items: center;
+    width: 100%;
+  }
+  .cast-row:hover, .cast-row.active {
+    border-color: var(--ink);
+    background: #fff;
+  }
+
+  .cast-name { min-width: 0; }
+  .cast-name strong { display: block; font-size: 13.5px; }
+  .cast-name span { font-size: 11px; color: var(--muted); display: block; }
+
+  .bar-bg {
+    height: 9px;
+    background: #e5dec9;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 6px;
+  }
+  .bar-fg {
+    height: 100%;
+    border-radius: 999px;
+  }
+
+  .mini-spark {
+    display: flex;
+    gap: 1.5px;
+    height: 18px;
+    align-items: flex-end;
+  }
+  .mini-spark i {
+    flex: 1;
+    display: block;
+    border-radius: 1.5px;
+    min-width: 1px;
+  }
+
+  /* Lens 4: Dual-Track */
+  .dual-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(290px, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .dual-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Inspector Box */
+  .inspector-box h4 {
+    margin: 6px 0 8px;
+    font-family: Georgia, serif;
+    font-size: 19px;
+  }
+  .inspector-box blockquote {
+    margin: 0 0 10px;
+    padding: 11px 13px;
+    background: var(--paper);
+    border-left: 3.5px solid var(--accent);
+    border-radius: 0 9px 9px 0;
+    font-family: Georgia, serif;
+    font-size: 14px;
+  }
+  .inspector-box p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .lower-section, #overview-section, #atlas-section {
+    scroll-margin-top: 64px;
+  }
+
+  /* Lower Book Report Dossier: Chapter Guide, Quotes, Discussion Guide */
+  .lower-section {
+    margin-top: 28px;
+  }
+
+  .toolbar-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .search-input {
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    border-radius: 9px;
+    padding: 7px 12px;
+    font-size: 13px;
+    min-width: 210px;
+    outline: none;
+  }
+  .search-input:focus {
+    border-color: var(--ink);
+  }
+
+  /* SparkNotes-style Dedicated Chapter Section */
+  .chapter-shell {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.85fr) minmax(0, 1.85fr);
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 820px) {
+    .chapter-shell { grid-template-columns: 1fr; }
+  }
+
+  .chapter-dir {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    max-height: 640px;
+    overflow-y: auto;
+    padding-right: 3px;
+  }
+
+  .dir-item {
+    text-align: left;
+    border: 1.5px solid var(--line);
+    background: var(--paper);
+    border-radius: 10px;
+    padding: 10px 12px;
+    cursor: pointer;
+  }
+  .dir-item:hover { border-color: var(--accent); background: #fff; }
+  .dir-item.active {
+    border-color: var(--ink);
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .dir-item .dir-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+  .dir-item .dir-title {
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-top: 3px;
+  }
+
+  .chapter-dossier {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .ch-sec-pill {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+
+  .ch-dossier-title {
+    margin: 8px 0 6px;
+    font-family: Georgia, serif;
+    font-size: clamp(20px, 2.5vw, 25px);
+    line-height: 1.2;
+  }
+
+  .ch-subhead {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 16px 0 7px;
+  }
+
+  .ch-summary {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.62;
+    color: var(--ink);
+  }
+
+  .ch-events {
+    margin: 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13.5px;
+    color: var(--ink);
+  }
+
+  .ch-meta-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .ch-takeaway {
+    background: var(--accent2-soft);
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-size: 13.5px;
+    margin-top: 14px;
+  }
+  .ch-takeaway strong {
+    color: var(--accent2);
+    text-transform: uppercase;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    display: block;
+    margin-bottom: 3px;
+  }
+
+  .ch-quotes-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .ch-quote {
+    margin: 0;
+    padding: 11px 14px;
+    background: var(--paper);
+    border-left: 3.5px solid var(--accent);
+    border-radius: 0 9px 9px 0;
+    font-family: Georgia, serif;
+    font-size: 14px;
+  }
+
+  .ch-nav-foot {
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px solid #ede7da;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .chapter-all-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .quote-filters {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .copy-btn {
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .copy-btn:hover {
+    color: var(--ink);
+    border-color: var(--ink);
+    background: #fff;
+  }
+
+  .quote-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+    gap: 12px;
+  }
+
+  .quote-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .quote-card blockquote {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .quote-card .q-note {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .quote-card .q-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding-top: 8px;
+    border-top: 1px solid #ede7da;
+    font-size: 11.5px;
+  }
+
+  .verified-tag {
+    color: var(--accent2);
+    font-weight: 700;
+  }
+  .unverified-tag {
+    color: #9e3b24;
+    font-weight: 700;
+  }
+
+  .prompt-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+    gap: 12px;
+  }
+
+  .prompt-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 15px 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .prompt-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  .prompt-card p {
+    margin: 8px 0 10px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .hidden { display: none; }
+
+  @media print {
+    body { background: #fff; }
+    .lens-switcher, .btn-sm { display: none !important; }
+    .story-stream { max-height: none; overflow: visible; }
+  }
+</style>
+</head>
+<body>
+  <div class="shell">
+    <nav class="section-nav" aria-label="Report pages">
+      <span class="nav-brand">Folio · Open: An Autobiography</span>
+      <div class="nav-links" role="tablist">
+        <button id="page-tab-overview" class="nav-tab active" role="tab" onclick="switchPage('overview')">Overview</button>
+        <button id="page-tab-atlas" class="nav-tab" role="tab" onclick="switchPage('atlas')">Map &amp; Atlas</button>
+        <button id="page-tab-chapters" class="nav-tab" role="tab" onclick="switchPage('chapters')">Chapters <span class="nav-count">31</span></button>
+        <button id="page-tab-quotes" class="nav-tab" role="tab" onclick="switchPage('quotes')">Quote Vault <span class="nav-count">18</span></button>
+        <button id="page-tab-discussion" class="nav-tab" role="tab" onclick="switchPage('discussion')">Discussion <span class="nav-count">6</span></button>
+      </div>
+    </nav>
+
+    <!-- PAGE 1: OVERVIEW -->
+    <div id="page-overview">
+      <header id="overview-section" class="masthead">
+        <div class="masthead-top">
+          <div>
+            <div class="eyebrow">Folio Book Report &amp; Visual Atlas · Sports Memoir · 1977–2006</div>
+            <h1>Open: An Autobiography</h1>
+            <div class="byline">by Andre Agassi</div>
+          </div>
+        </div>
+        <div class="telemetry">
+          <span class="pill"><b>385</b> pages</span>
+          <span class="pill"><b>31</b> sections</span>
+          <span class="pill"><b>10</b> mapped places</span>
+          <span class="pill">Top place: <b>Las Vegas</b></span>
+          <span class="pill">Most-mentioned figure: <b>Gil Reyes</b></span>
+          <span class="pill verified">✓ 18/18 quotes verified in local text</span>
+        </div>
+      </header>
+
+      <section class="dossier-grid" aria-label="Book report overview">
+        <div class="dossier-card">
+          <div class="dossier-label">Core Thesis</div>
+          <p>A world-famous tennis champion admits on page one that he hated the sport that defined him. The memoir traces his thirty-year arc from a child trapped by his father&#x27;s backyard ball machine, through hollow fame and rock-bottom collapse at rank #141, to finally choosing tennis on his own terms to build a family and a Las Vegas charter school.</p>
+        </div>
+        <div class="dossier-card">
+          <div class="dossier-label">Narrative Architecture</div>
+          <p>Open begins at the finish line (&#x27;THE END&#x27;, 2006 U.S. Open, p. 6–28) before rewinding to age seven. Its five earliest childhood chapters contain zero explicit four-digit years, anchoring time by age until the pro tour begins in Chapter 9.</p>
+        </div>
+      </section>
+
+      <div class="overview-jumps">
+        <button class="jump-card" onclick="switchPage('atlas')">
+          <div class="jc-kicker">Visual Exploration</div>
+          <h3>Map &amp; Visual Atlas →</h3>
+          <p>Auto-framed StoryMap, chapter theme pulse, cast presence sparklines, and dual-track arc.</p>
+        </button>
+        <button class="jump-card" onclick="switchPage('chapters')">
+          <div class="jc-kicker">SparkNotes Companion</div>
+          <h3>All 31 Chapters →</h3>
+          <p>Substantial chapter-by-chapter summaries, key moments, active cast/themes, and quotes.</p>
+        </button>
+        <button class="jump-card" onclick="switchPage('quotes')">
+          <div class="jc-kicker">Evidence &amp; Citations</div>
+          <h3>Verified Quote Vault →</h3>
+          <p>18 verbatim quotes checked against the local text with one-click copy.</p>
+        </button>
+        <button class="jump-card" onclick="switchPage('discussion')">
+          <div class="jc-kicker">Book Club</div>
+          <h3>Discussion Guide →</h3>
+          <p>6 chapter-anchored prompts for post-reading debate.</p>
+        </button>
+      </div>
+    </div>
+
+    <!-- PAGE 2: MAP & VISUAL ATLAS -->
+    <div id="page-atlas" class="hidden">
+      <div class="lens-subbar">
+        <span class="lens-subbar-label">Atlas Lens:</span>
+        <div id="lens-switcher" class="lens-switcher" role="tablist" aria-label="Atlas lenses"></div>
+      </div>
+
+    <!-- LENS 1: STORYMAP -->
+    <section id="lens-storymap" class="storymap-grid hidden">
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Auto-Framed Geographic StoryMap</h3>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button id="btn-fit-book" class="btn-sm active" onclick="setZoomMode('book')">Auto-fit book</button>
+            <button id="btn-fit-stop" class="btn-sm" onclick="setZoomMode('stop')">Zoom to stop</button>
+            <button class="btn-sm" onclick="stepStop(-1)">← Prev</button>
+            <button class="btn-sm" onclick="stepStop(1)">Next →</button>
+          </div>
+        </div>
+        <p class="panel-sub">Pin size reflects real page-mention counts computed from the local book text. Click any stop or press ← / → to trace the journey.</p>
+        <div class="map-box">
+          <svg id="storymap-svg" class="atlas-svg" viewBox="0 0 760 400" aria-label="Biography geographic route map"></svg>
+          <div id="bounds-badge" class="bounds-badge">Auto-framed bounds</div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Journey Stops &amp; Citations</h3>
+          <span id="stop-counter" style="font-size:12px; color:var(--muted); font-weight:700;"></span>
+        </div>
+        <div id="story-stream" class="story-stream"></div>
+      </div>
+    </section>
+
+    <!-- LENS 2: THEME PULSE & BOOK PACING -->
+    <section id="lens-themes" class="panel hidden">
+      <div class="panel-head">
+        <h3>Theme Pulse &amp; Chapter Pacing (Computed from Full Text)</h3>
+        <span style="font-size:12px; color:var(--muted);">Click any section bar to inspect page span &amp; motif hits</span>
+      </div>
+      <p class="panel-sub">Top ribbon shows every detected section sized by page count (muted slate = chapters with zero explicit four-digit years). Below, each heat-strip plots real page-mention density per section.</p>
+      <div id="pacing-strip" class="pacing-strip"></div>
+      <div id="theme-rows" class="theme-rows"></div>
+      <div id="section-readout" class="section-readout"></div>
+    </section>
+
+    <!-- LENS 3: CAST & ORBIT -->
+    <section id="lens-cast" class="cast-grid hidden">
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Key Figures by Book Presence</h3>
+          <span style="font-size:12px; color:var(--muted);">Bar = total pages mentioned · sparkline = chapter presence</span>
+        </div>
+        <div id="cast-list" class="cast-list"></div>
+      </div>
+      <aside class="panel inspector-box">
+        <div id="cast-cite" class="cite-chip"></div>
+        <h4 id="cast-title"></h4>
+        <blockquote id="cast-quote"></blockquote>
+        <p id="cast-summary"></p>
+      </aside>
+    </section>
+
+    <!-- LENS 4: DUAL-TRACK ARC -->
+    <section id="lens-dualtrack" class="dual-grid hidden">
+      <div class="panel">
+        <div class="panel-head">
+          <h3 id="dual-title">Dual-Track Arc</h3>
+        </div>
+        <p class="panel-sub" id="dual-legend"></p>
+        <svg id="dual-svg" class="atlas-svg" viewBox="0 0 700 320" aria-label="Dual-track biography arc"></svg>
+      </div>
+      <aside class="panel inspector-box">
+        <div id="dual-cite" class="cite-chip"></div>
+        <h4 id="dual-beat-title"></h4>
+        <blockquote id="dual-quote"></blockquote>
+        <p id="dual-note"></p>
+      </aside>
+    </section>
+
+    <!-- PAGE 3: DEDICATED CHAPTER COMPANION -->
+    </div>
+    <div id="page-chapters" class="hidden">
+    <section id="chapter-guide-section" aria-label="Chapter by chapter guide">
+      <div class="atlas-header">
+        <h2 class="section-kicker">Chapter-by-Chapter Companion</h2>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button id="btn-ch-reader" class="btn-sm active" onclick="setChapterView('reader')">Reader View</button>
+          <button id="btn-ch-all" class="btn-sm" onclick="setChapterView('all')">All Chapters</button>
+        </div>
+      </div>
+      <div class="toolbar-row">
+        <div id="chapter-era-filters" class="quote-filters"></div>
+        <input id="chapter-search" class="search-input" type="search" placeholder="Filter chapters, events, or figures..." oninput="setChapterQuery(this.value)" />
+      </div>
+      <div id="chapter-guide-mount"></div>
+    </section>
+    </div>
+
+    <!-- PAGE 4: VERIFIED QUOTE VAULT -->
+    <div id="page-quotes" class="hidden">
+    <section id="quote-vault-section" aria-label="Verified quote vault">
+      <div class="atlas-header">
+        <h2 class="section-kicker">Verified Quote Vault</h2>
+        <input id="quote-search" class="search-input" type="search" placeholder="Search quotes or themes..." oninput="setQuoteQuery(this.value)" />
+      </div>
+      <div class="toolbar-row">
+        <div id="quote-filters" class="quote-filters"></div>
+      </div>
+      <div id="quote-grid" class="quote-grid"></div>
+    </section>
+    </div>
+
+    <!-- PAGE 5: BOOK-CLUB DISCUSSION GUIDE -->
+    <div id="page-discussion" class="hidden">
+    <section id="discussion-section" aria-label="Book club discussion guide">
+      <div class="atlas-header">
+        <h2 class="section-kicker">Book-Club Discussion Guide</h2>
+      </div>
+      <div id="prompt-grid" class="prompt-grid"></div>
+    </section>
+    </div>
+  </div>
+
+<script>
+const REPORT = {"book": {"slug": "open-agassi", "title": "Open: An Autobiography", "author": "Andre Agassi", "subject": "Andre Agassi", "genre": "Sports Memoir", "total_pages": 385, "thesis": "A world-famous tennis champion admits on page one that he hated the sport that defined him. The memoir traces his thirty-year arc from a child trapped by his father's backyard ball machine, through hollow fame and rock-bottom collapse at rank #141, to finally choosing tennis on his own terms to build a family and a Las Vegas charter school.", "narrative_note": "Open begins at the finish line ('THE END', 2006 U.S. Open, p. 6–28) before rewinding to age seven. Its five earliest childhood chapters contain zero explicit four-digit years, anchoring time by age until the pro tour begins in Chapter 9.", "span_label": "1977–2006"}, "sections": [{"id": "section-01", "label": "THE END", "start_page": 6, "end_page": 28, "page_count": 23, "years_mentioned": [1993, 2006]}, {"id": "section-02", "label": "1", "start_page": 29, "end_page": 40, "page_count": 12, "years_mentioned": []}, {"id": "section-03", "label": "2", "start_page": 41, "end_page": 55, "page_count": 15, "years_mentioned": [1948, 1959, 1969, 1970]}, {"id": "section-04", "label": "3", "start_page": 56, "end_page": 63, "page_count": 8, "years_mentioned": []}, {"id": "section-05", "label": "4", "start_page": 64, "end_page": 73, "page_count": 10, "years_mentioned": []}, {"id": "section-06", "label": "5", "start_page": 74, "end_page": 86, "page_count": 13, "years_mentioned": []}, {"id": "section-07", "label": "6", "start_page": 87, "end_page": 95, "page_count": 9, "years_mentioned": []}, {"id": "section-08", "label": "7", "start_page": 96, "end_page": 99, "page_count": 4, "years_mentioned": [1969, 1985]}, {"id": "section-09", "label": "8", "start_page": 100, "end_page": 111, "page_count": 12, "years_mentioned": [1986, 1987]}, {"id": "section-10", "label": "9", "start_page": 112, "end_page": 132, "page_count": 21, "years_mentioned": [1987, 1988, 1989]}, {"id": "section-11", "label": "10", "start_page": 133, "end_page": 140, "page_count": 8, "years_mentioned": [1989]}, {"id": "section-12", "label": "11", "start_page": 141, "end_page": 148, "page_count": 8, "years_mentioned": [1990]}, {"id": "section-13", "label": "12", "start_page": 149, "end_page": 155, "page_count": 7, "years_mentioned": [1990]}, {"id": "section-14", "label": "13", "start_page": 156, "end_page": 165, "page_count": 10, "years_mentioned": [1991, 1992]}, {"id": "section-15", "label": "14", "start_page": 166, "end_page": 180, "page_count": 15, "years_mentioned": [1992, 1993]}, {"id": "section-16", "label": "15", "start_page": 181, "end_page": 195, "page_count": 15, "years_mentioned": [1966, 1994]}, {"id": "section-17", "label": "16", "start_page": 196, "end_page": 202, "page_count": 7, "years_mentioned": [1995]}, {"id": "section-18", "label": "17", "start_page": 203, "end_page": 216, "page_count": 14, "years_mentioned": [1787, 1995]}, {"id": "section-19", "label": "18", "start_page": 217, "end_page": 226, "page_count": 10, "years_mentioned": [1989, 1996]}, {"id": "section-20", "label": "19", "start_page": 227, "end_page": 239, "page_count": 13, "years_mentioned": [1996]}, {"id": "section-21", "label": "20", "start_page": 240, "end_page": 251, "page_count": 12, "years_mentioned": [1996, 1997]}, {"id": "section-22", "label": "21", "start_page": 252, "end_page": 278, "page_count": 27, "years_mentioned": [1976, 1987, 1992, 1993, 1995, 1996, 1997, 1998, 1999]}, {"id": "section-23", "label": "22", "start_page": 279, "end_page": 302, "page_count": 24, "years_mentioned": [1990, 1991, 1992, 1995, 1996, 1999]}, {"id": "section-24", "label": "23", "start_page": 303, "end_page": 314, "page_count": 12, "years_mentioned": [1989, 1999, 2001, 2002]}, {"id": "section-25", "label": "24", "start_page": 315, "end_page": 320, "page_count": 6, "years_mentioned": [1994, 1997, 1999, 2000]}, {"id": "section-26", "label": "25", "start_page": 321, "end_page": 333, "page_count": 13, "years_mentioned": [1989, 1998, 1999, 2000, 2001]}, {"id": "section-27", "label": "26", "start_page": 334, "end_page": 342, "page_count": 9, "years_mentioned": [1999, 2002]}, {"id": "section-28", "label": "27", "start_page": 343, "end_page": 351, "page_count": 9, "years_mentioned": [1996, 1997, 1998, 2002, 2003, 2004]}, {"id": "section-29", "label": "28", "start_page": 352, "end_page": 363, "page_count": 12, "years_mentioned": [2004, 2005]}, {"id": "section-30", "label": "29", "start_page": 364, "end_page": 379, "page_count": 16, "years_mentioned": [2000, 2006, 2007, 2009]}, {"id": "section-31", "label": "ACKNOWLEDGMENTS", "start_page": 380, "end_page": 385, "page_count": 6, "years_mentioned": [1970, 2006, 2009]}], "themes": [{"id": "hatred", "name": "Hatred \u0026 Compulsion", "color": "#9e3b24", "description": "Hating tennis, feeling trapped, wanting to quit.", "total_pages": 51, "section_counts": [4, 3, 0, 3, 1, 2, 2, 1, 3, 1, 0, 1, 0, 1, 2, 2, 1, 2, 0, 3, 3, 4, 1, 2, 0, 1, 0, 2, 1, 4, 0], "section_densities": [0.174, 0.25, 0.0, 0.375, 0.1, 0.154, 0.222, 0.25, 0.25, 0.048, 0.0, 0.125, 0.0, 0.1, 0.133, 0.133, 0.143, 0.143, 0.0, 0.231, 0.25, 0.148, 0.042, 0.167, 0.0, 0.077, 0.0, 0.222, 0.083, 0.25, 0.0]}, {"id": "father", "name": "The Father \u0026 The Dragon", "color": "#c9942c", "description": "Mike Agassi's intensity and the backyard ball machine.", "total_pages": 109, "section_counts": [1, 12, 15, 6, 9, 8, 2, 0, 7, 8, 3, 2, 3, 2, 0, 4, 2, 2, 3, 3, 0, 1, 5, 1, 1, 6, 0, 0, 0, 3, 0], "section_densities": [0.043, 1.0, 1.0, 0.75, 0.9, 0.615, 0.222, 0.0, 0.583, 0.381, 0.375, 0.25, 0.429, 0.2, 0.0, 0.267, 0.286, 0.143, 0.3, 0.231, 0.0, 0.037, 0.208, 0.083, 0.167, 0.462, 0.0, 0.0, 0.0, 0.188, 0.0]}, {"id": "image", "name": "Image, Hair \u0026 Celebrity", "color": "#7a496f", "description": "Wigs, slogans, fame, and the split between persona and self.", "total_pages": 76, "section_counts": [5, 1, 4, 2, 0, 4, 3, 0, 1, 5, 1, 2, 4, 2, 7, 4, 2, 3, 1, 2, 2, 4, 3, 2, 0, 5, 3, 0, 1, 2, 1], "section_densities": [0.217, 0.083, 0.267, 0.25, 0.0, 0.308, 0.333, 0.0, 0.083, 0.238, 0.125, 0.25, 0.571, 0.2, 0.467, 0.267, 0.286, 0.214, 0.1, 0.154, 0.167, 0.148, 0.125, 0.167, 0.0, 0.385, 0.333, 0.0, 0.083, 0.125, 0.167]}, {"id": "slams", "name": "Grand Slams \u0026 Rankings", "color": "#c85a32", "description": "Wimbledon, Paris, U.S. Open, Australia, and world #1.", "total_pages": 159, "section_counts": [8, 3, 3, 3, 2, 3, 0, 1, 8, 6, 2, 2, 3, 8, 8, 6, 4, 11, 6, 4, 3, 7, 8, 9, 4, 7, 7, 8, 6, 8, 1], "section_densities": [0.348, 0.25, 0.2, 0.375, 0.2, 0.231, 0.0, 0.25, 0.667, 0.286, 0.25, 0.25, 0.429, 0.8, 0.533, 0.4, 0.571, 0.786, 0.6, 0.308, 0.25, 0.259, 0.333, 0.75, 0.667, 0.538, 0.778, 0.889, 0.5, 0.5, 0.167]}, {"id": "family", "name": "Love \u0026 Chosen Family", "color": "#2c6e49", "description": "Brooke, Stefanie, Jaden, Jaz, and building a home.", "total_pages": 186, "section_counts": [12, 1, 4, 2, 2, 1, 2, 1, 2, 3, 1, 3, 2, 4, 6, 8, 3, 11, 9, 9, 8, 24, 9, 10, 5, 12, 5, 7, 7, 10, 1], "section_densities": [0.522, 0.083, 0.267, 0.25, 0.2, 0.077, 0.222, 0.25, 0.167, 0.143, 0.125, 0.375, 0.286, 0.4, 0.4, 0.533, 0.429, 0.786, 0.9, 0.692, 0.667, 0.889, 0.375, 0.833, 0.833, 0.923, 0.556, 0.778, 0.583, 0.625, 0.167]}, {"id": "purpose", "name": "School \u0026 Legacy", "color": "#2a5c8a", "description": "Charity, foundation, students, and the Las Vegas school.", "total_pages": 99, "section_counts": [8, 3, 4, 3, 5, 8, 7, 1, 2, 2, 4, 2, 1, 2, 4, 3, 0, 0, 1, 3, 0, 11, 2, 3, 1, 3, 1, 2, 4, 8, 1], "section_densities": [0.348, 0.25, 0.267, 0.375, 0.5, 0.615, 0.778, 0.25, 0.167, 0.095, 0.5, 0.25, 0.143, 0.2, 0.267, 0.2, 0.0, 0.0, 0.1, 0.231, 0.0, 0.407, 0.083, 0.25, 0.167, 0.231, 0.111, 0.222, 0.333, 0.5, 0.167]}], "places": [{"id": "tehran", "order": 1, "city": "Tehran", "region": "Iran", "lat": 35.7, "lon": 51.4, "era": "origins", "year_label": "1948", "title": "Mike Agassi's Immigrant Roots", "summary": "Before Andre ever touches a racket, his father's Iranian-Armenian background and 1948 Olympic boxing career set the relentless intensity of the household.", "quote_id": "q-tehran", "page_mentions": 6}, {"id": "vegas", "order": 2, "city": "Las Vegas", "region": "Nevada", "lat": 36.2, "lon": -115.1, "era": "origins", "year_label": "Age 7", "title": "The Backyard Dragon — and Later Home", "summary": "Las Vegas is the gravitational center of the entire memoir. It begins as the backyard court where his father's modified ball machine fires 2,500 balls a day, and later becomes the city where he opens his charter school.", "quote_id": "q-dragon", "page_mentions": 80}, {"id": "bradenton", "order": 3, "city": "Bradenton", "region": "Florida", "lat": 27.5, "lon": -82.6, "era": "origins", "year_label": "1983", "title": "Exile to Bollettieri Academy", "summary": "Shipped to Florida at thirteen, Andre turns long hair, denim, and defiance into armor against a rigid tennis boarding school.", "quote_id": "q-bollettieri", "page_mentions": 13}, {"id": "itaparica", "order": 4, "city": "Itaparica", "region": "Brazil", "lat": -12.9, "lon": -38.7, "era": "circuit", "year_label": "1987", "title": "First Pro Title", "summary": "A single-page stop in Brazil marks the hinge from restless teenager to touring professional.", "quote_id": "q-itaparica", "page_mentions": 1}, {"id": "paris-90", "order": 5, "city": "Paris", "region": "France", "lat": 48.85, "lon": 2.35, "era": "circuit", "year_label": "1990", "title": "Roland Garros \u0026 the Hairpiece Crisis", "summary": "While Canon's 'Image Is Everything' ad makes him a global icon, Agassi enters the 1990 French Open final praying his disintegrating wig stays pinned.", "quote_id": "q-hairpiece", "page_mentions": 47}, {"id": "wimbledon", "order": 6, "city": "Wimbledon", "region": "London", "lat": 51.4, "lon": -0.2, "era": "circuit", "year_label": "1992", "title": "First Grand Slam — Still Restless", "summary": "After boycotting Wimbledon's all-white tradition for years, he wins it in five sets over Goran Ivanisevic, only to discover that winning does not cure his inner emptiness.", "quote_id": "q-wimbledon", "page_mentions": 69}, {"id": "new-york", "order": 7, "city": "New York", "region": "U.S. Open", "lat": 40.71, "lon": -74.0, "era": "circuit", "year_label": "1994 \u0026 2006", "title": "Unseeded Reinvention \u0026 Final Bow", "summary": "New York bookends his adult career: the 1994 unseeded U.S. Open title under new coach Brad Gilbert, and his spine-crippled 2006 farewell that opens the book.", "quote_id": "q-usopen94", "page_mentions": 35}, {"id": "palermo", "order": 8, "city": "Palermo", "region": "Sicily", "lat": 38.12, "lon": 13.36, "era": "circuit", "year_label": "1995", "title": "World #1, Wandering Alone", "summary": "At the top of the world rankings, Agassi wanders Sicilian streets alone with black coffee, confronting the widest gap between public glory and private peace.", "quote_id": "q-palermo", "page_mentions": 3}, {"id": "los-angeles", "order": 9, "city": "Los Angeles", "region": "Pacific Palisades", "lat": 34.05, "lon": -118.52, "era": "freefall", "year_label": "1997", "title": "Crystal Meth, Divorce \u0026 Rank #141", "summary": "During a collapsing first marriage in Pacific Palisades, crystal meth use and a plunge to world #141 strip away every illusion and force a ground-up rebuild.", "quote_id": "q-rank141", "page_mentions": 25}, {"id": "melbourne", "order": 10, "city": "Melbourne", "region": "Australia", "lat": -37.81, "lon": 144.96, "era": "rebirth", "year_label": "2000–2003", "title": "Late-Career Fortress with Family", "summary": "Having skipped Australia for years, Agassi turns Melbourne into the defining stage of his thirties, traveling with Stefanie and Jaden.", "quote_id": "q-melbourne", "page_mentions": 20}], "people": [{"id": "gil", "name": "Gil Reyes", "role": "Trainer \u0026 Surrogate Father", "relation_type": "Chosen Anchor", "color": "#2c6e49", "start_year": 1989, "end_year": 2006, "total_pages": 117, "section_densities": [0.478, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.875, 1.0, 0.714, 0.4, 0.467, 0.2, 0.571, 0.429, 0.2, 0.385, 0.5, 0.259, 0.542, 0.25, 0.333, 0.308, 0.222, 0.667, 0.5, 0.312, 0.167], "summary": "The single most-mentioned figure in Open. Former UNLV strength coach who builds Andre's body, designs custom machines, and provides the unconditional fatherly steadiness Mike could not.", "quote_id": "q-gil"}, {"id": "mike", "name": "Mike Agassi", "role": "Father \u0026 First Coach", "relation_type": "Imposed Drive", "color": "#c9942c", "start_year": 1977, "end_year": 2006, "total_pages": 89, "section_densities": [0.0, 1.0, 0.933, 0.75, 0.5, 0.538, 0.111, 0.0, 0.417, 0.333, 0.25, 0.25, 0.429, 0.2, 0.0, 0.2, 0.286, 0.071, 0.1, 0.154, 0.0, 0.074, 0.042, 0.083, 0.167, 0.308, 0.0, 0.0, 0.0, 0.25, 0.167], "summary": "Iranian-Armenian immigrant and former Olympic boxer who engineers Andre's childhood around tennis with ferocious love and terrifying rage.", "quote_id": "q-dragon"}, {"id": "brad", "name": "Brad Gilbert", "role": "Coach (1994–2002)", "relation_type": "Strategic Mentor", "color": "#2a5c8a", "start_year": 1994, "end_year": 2002, "total_pages": 88, "section_densities": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.8, 0.286, 0.571, 0.4, 0.385, 0.667, 0.148, 0.958, 0.667, 0.833, 0.154, 0.556, 0.0, 0.083, 0.0, 0.167], "summary": "Author of Winning Ugly who teaches Agassi to stop chasing perfection, exploit opponents' weaknesses, and climb from #141 back to #1.", "quote_id": "q-brad"}, {"id": "brooke", "name": "Brooke Shields", "role": "First Wife (1997–1999)", "relation_type": "Fame-Era Chapter", "color": "#7a496f", "start_year": 1993, "end_year": 1999, "total_pages": 77, "section_densities": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.083, 0.0, 0.0, 0.0, 0.0, 0.0, 0.267, 0.4, 0.429, 0.643, 0.8, 0.692, 0.583, 0.704, 0.25, 0.25, 0.0, 0.077, 0.0, 0.0, 0.0, 0.0, 0.167], "summary": "Fellow child-star-turned-icon; their romance mirrors both of their struggles with domineering parents and public scrutiny before unraveling under competing lives.", "quote_id": "q-rank141"}, {"id": "perry", "name": "Perry Rogers", "role": "Best Friend \u0026 Manager", "relation_type": "Inner Circle", "color": "#5c6b73", "start_year": 1985, "end_year": 2006, "total_pages": 76, "section_densities": [0.0, 0.0, 0.0, 0.0, 1.0, 0.077, 0.889, 0.0, 0.167, 0.238, 0.125, 0.125, 0.0, 0.1, 0.2, 0.4, 0.286, 0.286, 0.4, 0.385, 0.25, 0.333, 0.042, 0.417, 0.167, 0.077, 0.0, 0.0, 0.167, 0.062, 0.0], "summary": "Childhood friend turned lifelong manager who steers Andre toward Brad Gilbert and anchors the Las Vegas foundation.", "quote_id": "q-brad"}, {"id": "nick", "name": "Nick Bollettieri", "role": "Academy Founder \u0026 Coach", "relation_type": "Imposed Pressure", "color": "#c85a32", "start_year": 1983, "end_year": 1993, "total_pages": 65, "section_densities": [0.0, 0.0, 0.0, 0.0, 0.2, 0.923, 1.0, 0.25, 0.583, 0.476, 0.25, 0.125, 0.429, 0.5, 0.133, 0.2, 0.0, 0.071, 0.1, 0.0, 0.083, 0.074, 0.083, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.167], "summary": "Charismatic, hard-driving academy founder who takes Andre in for free, guides him to his 1992 Wimbledon title, and abruptly breaks off the partnership in 1993.", "quote_id": "q-bollettieri"}, {"id": "stefanie", "name": "Stefanie Graf", "role": "Wife \u0026 22-Time Slam Champion", "relation_type": "Chosen Home", "color": "#2c6e49", "start_year": 1999, "end_year": 2006, "total_pages": 60, "section_densities": [0.391, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.75, 0.833, 0.846, 0.444, 0.778, 0.417, 0.5, 0.167], "summary": "Quiet, grounded champion whose shared triumph at the 1999 French Open sparks the partnership that finally resolves Agassi's restlessness.", "quote_id": "q-stefanie"}, {"id": "sampras", "name": "Pete Sampras", "role": "Career Rival", "relation_type": "Rival / Mirror", "color": "#3d5a80", "start_year": 1989, "end_year": 2002, "total_pages": 60, "section_densities": [0.043, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.095, 0.0, 0.0, 0.286, 0.2, 0.067, 0.2, 0.714, 0.5, 0.5, 0.154, 0.25, 0.148, 0.042, 0.333, 0.333, 0.462, 0.556, 0.222, 0.25, 0.0, 0.0], "summary": "Agassi's stylistic and temperamental opposite — stoic serve-and-volley machine vs. emotional baseline returner — whose rivalry defines 1990s tennis.", "quote_id": "q-sampras"}], "arc_points": [{"id": "a-1977", "year": 1977, "label": "Age 7", "title": "The Dragon in the Backyard", "primary_score": 15, "secondary_score": 20, "quote_id": "q-dragon"}, {"id": "a-1983", "year": 1983, "label": "1983", "title": "Bollettieri Academy", "primary_score": 32, "secondary_score": 18, "quote_id": "q-bollettieri"}, {"id": "a-1987", "year": 1987, "label": "1987", "title": "First Pro Title", "primary_score": 55, "secondary_score": 42, "quote_id": "q-itaparica"}, {"id": "a-1990", "year": 1990, "label": "1990", "title": "Image \u0026 Hairpiece Crisis", "primary_score": 76, "secondary_score": 22, "quote_id": "q-hairpiece"}, {"id": "a-1992", "year": 1992, "label": "1992", "title": "Wimbledon Champion", "primary_score": 90, "secondary_score": 34, "quote_id": "q-wimbledon"}, {"id": "a-1994", "year": 1994, "label": "1994", "title": "Brad Gilbert \u0026 U.S. Open", "primary_score": 92, "secondary_score": 54, "quote_id": "q-usopen94"}, {"id": "a-1995", "year": 1995, "label": "1995", "title": "World #1, Wandering Alone", "primary_score": 98, "secondary_score": 32, "quote_id": "q-palermo"}, {"id": "a-1997", "year": 1997, "label": "1997", "title": "Crystal Meth \u0026 Rank #141", "primary_score": 12, "secondary_score": 10, "quote_id": "q-rank141"}, {"id": "a-1999", "year": 1999, "label": "1999", "title": "Paris Career Slam \u0026 Stefanie", "primary_score": 96, "secondary_score": 84, "quote_id": "q-paris99"}, {"id": "a-2001", "year": 2001, "label": "2001", "title": "School Opens \u0026 Jaden Arrives", "primary_score": 84, "secondary_score": 94, "quote_id": "q-school"}, {"id": "a-2006", "year": 2006, "label": "2006", "title": "U.S. Open Farewell", "primary_score": 68, "secondary_score": 92, "quote_id": "q-hate-open"}], "quotes": [{"id": "q-hate-open", "text": "I play tennis for a living, even though I hate tennis, hate it with a dark and secret passion, and always have.", "theme": "Identity", "chapter_label": "THE END", "page": 6, "verified": true, "matched_page": 6, "speaker": "Andre Agassi", "note": "The memoir's central thesis stated in the opening pages during his final U.S. Open."}, {"id": "q-gil", "text": "Gil, my trainer, my friend, my surrogate father, explains it this way: Your body is saying it doesn’t want to do this anymore.", "theme": "Chosen Family", "chapter_label": "THE END", "page": 7, "verified": true, "matched_page": 7, "speaker": "Andre Agassi", "note": "Introduces Gil Reyes, who ends up appearing on more pages than anyone else in the book."}, {"id": "q-dragon", "text": "At the moment my hatred for tennis is focused on the dragon, a ball machine modified by my fire-belching father.", "theme": "Family \u0026 Pressure", "chapter_label": "Ch. 1", "page": 29, "verified": true, "matched_page": 29, "speaker": "Andre Agassi", "note": "Age seven in Las Vegas: the foundational image of tennis as compulsion."}, {"id": "q-tehran", "text": "An Armenian, born in Iran, my father speaks five languages, none of them well, and his English is heavily accented.", "theme": "Family \u0026 Pressure", "chapter_label": "Ch. 1", "page": 31, "verified": true, "matched_page": 31, "speaker": "Andre Agassi", "note": "Frames Mike Agassi's immigrant intensity and 1948 Olympic roots."}, {"id": "q-bollettieri", "text": "I divide my time between two academies, both prisons, but Bradenton Academy makes me more claustrophobic, because it makes less sense.", "theme": "Identity", "chapter_label": "Ch. 5", "page": 78, "verified": true, "matched_page": 78, "speaker": "Andre Agassi", "note": "Captures the teenage alienation that fuels his punk-rock rebellion."}, {"id": "q-itaparica", "text": "I FINISH 1987 WITH A BANG. I win my first tournament as a pro, in Itaparica, Brazil", "theme": "Tennis \u0026 Craft", "chapter_label": "Ch. 9", "page": 112, "verified": true, "matched_page": 112, "speaker": "Andre Agassi", "note": "The narrative shifts from age-anchored childhood scenes to year-by-year pro tour chronology."}, {"id": "q-sampras", "text": "Pete Something. Sampras, I think. Greek kid from California.", "theme": "Tennis \u0026 Craft", "chapter_label": "Ch. 9", "page": 128, "verified": true, "matched_page": 128, "speaker": "Andre Agassi", "note": "A casually dismissive first impression of the player who becomes his defining rival."}, {"id": "q-image", "text": "Image Is Everything? Yes. Image Is Everything.", "theme": "Identity", "chapter_label": "Ch. 9", "page": 130, "verified": true, "matched_page": 130, "speaker": "Andre Agassi", "note": "The Canon camera slogan that traps him in a public persona he barely understands."}, {"id": "q-hairpiece", "text": "before the final, I’m taking a shower and I feel the hairpiece Philly bought me suddenly disintegrate in my hands.", "theme": "Identity", "chapter_label": "Ch. 12", "page": 150, "verified": true, "matched_page": 150, "speaker": "Andre Agassi", "note": "Peak irony at the 1990 French Open: praying his wig holds together during a Grand Slam final."}, {"id": "q-wimbledon", "text": "I pause, try to shift my focus back to Ivanisevic. I need to guess which way he’s coming with his serve.", "theme": "Tennis \u0026 Craft", "chapter_label": "Ch. 13", "page": 163, "verified": true, "matched_page": 163, "speaker": "Andre Agassi", "note": "Inside the tactical stillness of his 1992 Wimbledon breakthrough."}, {"id": "q-brad", "text": "Winning Ugly. Perry hands me the book, urges me to read it.", "theme": "Tennis \u0026 Craft", "chapter_label": "Ch. 15", "page": 183, "verified": true, "matched_page": 183, "speaker": "Andre Agassi", "note": "The moment pragmatism replaces perfectionism in his tennis mind."}, {"id": "q-usopen94", "text": "Reporters tell me I’m the first unseeded player since 1966 to win the U.S. Open.", "theme": "Tennis \u0026 Craft", "chapter_label": "Ch. 15", "page": 195, "verified": true, "matched_page": 195, "speaker": "Andre Agassi", "note": "Immediate proof of his 1994 tactical reinvention with Brad Gilbert."}, {"id": "q-palermo", "text": "I SPEND MANY HOURS ROAMING the streets of Palermo, drinking strong black coffee, wondering what the hell is wrong with me.", "theme": "Identity", "chapter_label": "Ch. 17", "page": 203, "verified": true, "matched_page": 203, "speaker": "Andre Agassi", "note": "Ranked #1 in the world yet feeling profoundly disconnected."}, {"id": "q-rank141", "text": "I’m ranked number 141 in the world, the lowest I’ve been ranked in my adult life, the lowest I’ve dreamed of being ranked.", "theme": "Rock Bottom", "chapter_label": "Ch. 21", "page": 257, "verified": true, "matched_page": 257, "speaker": "Andre Agassi", "note": "Rock bottom in 1997 — the crash that finally makes tennis his own choice."}, {"id": "q-paris99", "text": "You won the 1999 French Open on the men’s side, he says. And who should happen to have won it on the women’s side?", "theme": "Chosen Family", "chapter_label": "Ch. 23", "page": 303, "verified": true, "matched_page": 303, "speaker": "Andre Agassi", "note": "Completing the Career Slam in Paris on the exact weekend his path locks onto Stefanie Graf."}, {"id": "q-stefanie", "text": "Hello? Hi. It’s Stefanie.", "theme": "Chosen Family", "chapter_label": "Ch. 23", "page": 305, "verified": true, "matched_page": 305, "speaker": "Andre Agassi", "note": "The understated phone call that changes the rest of his life."}, {"id": "q-school", "text": "A SEASON OF BIRTH AND REBIRTH. Weeks after my school opens, my son arrives.", "theme": "Purpose", "chapter_label": "Ch. 26", "page": 334, "verified": true, "matched_page": 334, "speaker": "Andre Agassi", "note": "The Las Vegas charter school and Jaden's birth give his career a purpose outside himself."}, {"id": "q-melbourne", "text": "I’m coming off a win, Jaden is sleeping a bit more, and I have a new weapon.", "theme": "Purpose", "chapter_label": "Ch. 26", "page": 338, "verified": true, "matched_page": 338, "speaker": "Andre Agassi", "note": "Late-career joy on the road with Stefanie and Jaden."}], "chapter_summaries": [{"id": "ch-the-end", "section_label": "THE END", "title": "The Final U.S. Open (2006 Frame)", "era": "Frame (2006)", "start_page": 6, "end_page": 28, "page_range": "p. 6–28", "summary": "Open begins at the finish line. At thirty-six, waking up on the floor of a New York hotel room with a herniated disc held together by cortisone shots, Andre prepares for his final U.S. Open alongside Stefanie, their children Jaden and Jaz, and trainer Gil Reyes. Before flashing back thirty years, he drops the confession that frames the memoir: he has hated tennis with a dark, secret passion his entire life, yet plays through searing pain in a five-set night epic against Marcos Baghdatis.", "key_events": ["Wakes up on the Four Seasons hotel floor in New York with his spine locked before the 2006 U.S. Open.", "Confesses on page 6 that he plays tennis for a living despite hating it.", "Gil Reyes explains his body is finally rebelling after two decades on tour.", "Survives a physically brutal five-set night match against Marcos Baghdatis under the stadium lights."], "key_takeaway": "Opening at the end turns a sports biography into a psychological mystery: how did someone who hated tennis survive twenty years at the top?", "quote_ids": ["q-hate-open", "q-gil"], "active_people": ["Gil Reyes", "Stefanie Graf", "Pete Sampras"], "active_themes": ["Love \u0026 Chosen Family", "School \u0026 Legacy", "Grand Slams \u0026 Rankings", "Image, Hair \u0026 Celebrity"], "years_mentioned": [1993, 2006]}, {"id": "ch-01", "section_label": "Ch. 1", "title": "Age 7 \u0026 The Dragon in the Backyard", "era": "Childhood", "start_page": 29, "end_page": 40, "page_range": "p. 29–40", "summary": "At seven years old in Las Vegas, Andre whispers to himself to quit while facing 'the dragon' — a pitch-black ball machine elevated and welded by his father Mike so it fires balls straight down at him. Mike's explosive temper and obsession with hitting 2,500 balls a day dominate the household. By the end of the chapter, Andre realizes he has internalized his father's harsh voice so deeply that he can torture himself without Mike even present.", "key_events": ["Faces the modified backyard ball machine ('the dragon') in Las Vegas at age seven.", "Endures Mike's volatile perfectionism and relentless daily drills.", "Watches his older siblings absorb the fallout of Mike's tennis obsession.", "Realizes his father's critical voice has become his own inner voice."], "key_takeaway": "Tennis is forced on Andre before he can form an independent self, planting the lifelong split between compulsion and choice.", "quote_ids": ["q-dragon", "q-tehran"], "active_people": ["Mike Agassi"], "active_themes": ["The Father \u0026 The Dragon", "School \u0026 Legacy", "Hatred \u0026 Compulsion", "Grand Slams \u0026 Rankings"], "years_mentioned": []}, {"id": "ch-02", "section_label": "Ch. 2", "title": "Tehran Roots, Chicago \u0026 Las Vegas", "era": "Childhood", "start_page": 41, "end_page": 55, "page_range": "p. 41–55", "summary": "Andre traces his family's tumultuous lineage: his abrasive grandmother from Tehran, his father Mike's journey as an Armenian-Iranian immigrant who boxed for Iran at the 1948 London Olympics, and his parents' move from Chicago to the Las Vegas desert. Mike builds a concrete court behind their house and drags young Andre into high-stakes bets against adult players, including a match where Mike finally slips away in quiet astonishment at his son's win.", "key_events": ["Recounts Mike Agassi's 1948 Olympic boxing career in London and immigration from Iran.", "Follows Mike and Betty's 1959 marriage in Chicago and relocation to Las Vegas.", "Describes his mother Betty's quiet endurance and 1969 health scare.", "Plays high-pressure challenge matches arranged by Mike to test his nerve."], "key_takeaway": "Andre's career begins as his father's unfinished immigrant quest for triumph and control.", "quote_ids": ["q-tehran"], "active_people": ["Mike Agassi"], "active_themes": ["The Father \u0026 The Dragon", "School \u0026 Legacy", "Love \u0026 Chosen Family", "Image, Hair \u0026 Celebrity"], "years_mentioned": [1948, 1959, 1969, 1970]}, {"id": "ch-03", "section_label": "Ch. 3", "title": "Age 10 Nationals \u0026 The Soccer Uniform", "era": "Childhood", "start_page": 56, "end_page": 63, "page_range": "p. 56–63", "summary": "At ten, Andre travels to national junior championships in Chicago and loses badly in the second round to an older boy, dreading his father's reaction. Back home, when Andre briefly tastes joy playing youth soccer, Mike pulls him off the field and hands him his tennis clothes from the backseat. Left questioning what 'killer instinct' even means, Andre sees every normal childhood joy subordinated to tennis.", "key_events": ["Loses in the second round of the nationals at age ten and fears Mike's wrath.", "Tries youth soccer and experiences rare, pressure-free fun.", "Mike forces him to change out of his soccer uniform back into tennis gear.", "Struggles with what adults mean by having a 'killer instinct.'"], "key_takeaway": "Even a ten-year-old's small escape into team sports is shut down, deepening his resentment of tennis as a solitary cage.", "quote_ids": [], "active_people": ["Mike Agassi"], "active_themes": ["The Father \u0026 The Dragon", "School \u0026 Legacy", "Hatred \u0026 Compulsion", "Grand Slams \u0026 Rankings"], "years_mentioned": []}, {"id": "ch-04", "section_label": "Ch. 4", "title": "Meeting Perry Rogers \u0026 News of Bollettieri", "era": "Childhood", "start_page": 64, "end_page": 73, "page_range": "p. 64–73", "summary": "At a Las Vegas Country Club tournament, Andre meets Perry Rogers, a sharp, talkative friend who actually listens, analyzes, and strategizes with him rather than yelling. Their bond becomes Andre's first refuge. Just as Andre finds a foothold at home, Mike watches a 60 Minutes segment on Nick Bollettieri's intense Florida tennis boarding school and abruptly announces Andre is being sent away.", "key_events": ["Plays Roddy Parks at the Las Vegas Country Club for a state championship spot.", "Forms a lifelong bond with Perry Rogers, who becomes his confidant and future manager.", "Mike sees a 60 Minutes profile of Nick Bollettieri's Florida tennis academy.", "Andre learns he is being sent away from home at thirteen, feeling like 'a cat thrown into a room full of dogs.'"], "key_takeaway": "Perry introduces Andre to chosen loyalty just before Mike exiles him to Florida.", "quote_ids": [], "active_people": ["Perry Rogers", "Mike Agassi", "Nick Bollettieri"], "active_themes": ["The Father \u0026 The Dragon", "School \u0026 Legacy", "Love \u0026 Chosen Family", "Grand Slams \u0026 Rankings"], "years_mentioned": []}, {"id": "ch-05", "section_label": "Ch. 5", "title": "Arrival at Bollettieri Academy", "era": "Childhood", "start_page": 74, "end_page": 86, "page_range": "p. 74–86", "summary": "An airport shuttle drops thirteen-year-old Andre at Nick Bollettieri's stark compound built on an old Florida tomato farm. Dividing his days between endless court drills and Bradenton Academy, Andre feels trapped in twin prisons run by a former paratrooper. Homesick and desperate to be sent back to Las Vegas, he begins pushing boundaries while trying to hide his fear behind casual indifference.", "key_events": ["Arrives after sunset at Bollettieri Academy's barracks-like compound in Bradenton.", "Splits exhausting days between court drills and Bradenton Academy classes.", "Observes the cutthroat hierarchy among teenage prodigies chasing ATP points.", "Adopts a mask of bored detachment to hide his homesickness."], "key_takeaway": "Exile at thirteen teaches Andre to treat defiance and cool detachment as survival armor.", "quote_ids": ["q-bollettieri"], "active_people": ["Nick Bollettieri", "Mike Agassi", "Perry Rogers"], "active_themes": ["The Father \u0026 The Dragon", "School \u0026 Legacy", "Image, Hair \u0026 Celebrity", "Grand Slams \u0026 Rankings"], "years_mentioned": []}, {"id": "ch-06", "section_label": "Ch. 6", "title": "Mohawk, Busch Gardens \u0026 Dropping Out", "era": "Childhood", "start_page": 87, "end_page": 95, "page_range": "p. 87–95", "summary": "Determined to get expelled, Andre escalates his rebellion: he cuts a mohawk, dyes his hair, grows a two-inch pinky nail, wears eyeliner, and acts out on a tournament trip to Busch Gardens. Instead of kicking him out, Nick Bollettieri recognizes generational talent and waives his tuition. When Andre finally drops out of school altogether, he celebrates his 'freedom' without yet grasping what losing an education will cost him.", "key_events": ["Mutilates his hair and experiments with punk style to provoke expulsion.", "Rebels during a junior tournament trip to Busch Gardens in Tampa.", "Nick Bollettieri ignores the antics and offers him a full scholarship.", "Leaves formal schooling behind at ninth grade, feeling liberated in the moment."], "key_takeaway": "Dropping out of school leaves a lifelong wound that eventually inspires his Las Vegas charter school.", "quote_ids": ["q-bollettieri"], "active_people": ["Nick Bollettieri", "Perry Rogers", "Mike Agassi"], "active_themes": ["School \u0026 Legacy", "Image, Hair \u0026 Celebrity", "The Father \u0026 The Dragon", "Love \u0026 Chosen Family"], "years_mentioned": []}, {"id": "ch-07", "section_label": "Ch. 7", "title": "Turning Pro \u0026 Ironing Ben Franklins", "era": "Childhood", "start_page": 96, "end_page": 99, "page_range": "p. 96–99", "summary": "In a brief, vivid transitional chapter, sixteen-year-old Andre puts in his earring and hits the hard courts with newfound independence. Turning pro with his older brother Philly by his side, they count every dollar on the road in La Quinta and beyond. After earning his first real pro paycheck, Andre carefully steam-irons the hundred-dollar bills — savoring the first taste of self-reliance.", "key_events": ["Channels his newfound freedom into fierce morning hitting sessions.", "Travels cheaply with brother Philly, debating whether they can afford basic meals.", "Earns his first real pro prize money in 1985–1986.", "Steam-irons the wrinkles out of his crisp hundred-dollar bills."], "key_takeaway": "Turning pro briefly feels like escape from his father, even though it locks him deeper into tennis.", "quote_ids": [], "active_people": ["Nick Bollettieri"], "active_themes": ["School \u0026 Legacy", "Love \u0026 Chosen Family", "Hatred \u0026 Compulsion", "Grand Slams \u0026 Rankings"], "years_mentioned": [1969, 1985]}, {"id": "ch-08", "section_label": "Ch. 8", "title": "Satellite Grind \u0026 'A Haircut and a Forehand'", "era": "Fame \u0026 Image", "start_page": 100, "end_page": 111, "page_range": "p. 100–111", "summary": "Still based at Bollettieri's, Andre grinds through unglamorous Florida satellite tournaments with Philly before earning a Nike deal and stepping onto the main tour in 1986–1987. Early matches in cavernous arenas like Philadelphia's Spectrum humble him, and when world #1 Ivan Lendl dismisses him to reporters as merely 'a haircut and a forehand,' the sting fuels Andre's determination.", "key_events": ["Grinds through Florida satellite stops (Kissimmee, Miami, Sarasota, Tampa) with Philly.", "Signs with Nike and makes his 1986 U.S. Open main-draw debut.", "Hits a demoralizing low point at the Spectrum in Philadelphia.", "Ivan Lendl publicly dismisses him as 'a haircut and a forehand.'"], "key_takeaway": "Early tour humiliations and Lendl's sneer plant the seed of Andre's obsession with proving substance behind style.", "quote_ids": [], "active_people": ["Nick Bollettieri", "Mike Agassi", "Perry Rogers", "Brooke Shields"], "active_themes": ["Grand Slams \u0026 Rankings", "The Father \u0026 The Dragon", "Hatred \u0026 Compulsion", "School \u0026 Legacy"], "years_mentioned": [1986, 1987]}, {"id": "ch-09", "section_label": "Ch. 9", "title": "First Pro Title, Pete Sampras \u0026 Image Is Everything", "era": "Fame \u0026 Image", "start_page": 112, "end_page": 132, "page_range": "p. 112–132", "summary": "Andre finishes 1987 with a bang by winning his first pro title in Itaparica, Brazil, then surges through 1988–1989 in denim shorts as tennis's rock-star rebel. Along the way he casually beats a quiet kid he barely remembers ('Pete Something. Sampras, I think.') and films a Canon commercial repeating 'Image Is Everything' — a slogan he does not understand that will haunt him for a decade.", "key_events": ["Wins his first pro tournament in Itaparica, Brazil in late 1987.", "Wins Memphis in 1988 and sparks a global denim-shorts craze.", "Plays a little-known teenager named Pete Sampras, barely recalling his name.", "Films the Canon 'Image Is Everything' commercial, cementing a superficial public brand."], "key_takeaway": "Chapter 9 is where the memoir shifts from timeless childhood dread into dense, year-by-year celebrity acceleration.", "quote_ids": ["q-itaparica", "q-sampras", "q-image"], "active_people": ["Nick Bollettieri", "Mike Agassi", "Perry Rogers", "Pete Sampras"], "active_themes": ["The Father \u0026 The Dragon", "Grand Slams \u0026 Rankings", "Image, Hair \u0026 Celebrity", "Love \u0026 Chosen Family"], "years_mentioned": [1987, 1988, 1989]}, {"id": "ch-10", "section_label": "Ch. 10", "title": "Meeting Gil Reyes at UNLV", "era": "Fame \u0026 Image", "start_page": 133, "end_page": 140, "page_range": "p. 133–140", "summary": "Searching for strength training in Las Vegas in 1989, Andre walks into the UNLV weight room and meets Gil Reyes, the legendary trainer of the Runnin' Rebels basketball team. After enduring harsh New York press criticism during a U.S. Open match against Jimmy Connors, Andre discovers in Gil something he has never experienced: calm, unconditional fatherly loyalty that asks nothing in return.", "key_events": ["Visits UNLV in 1989 and begins training with strength coach Gil Reyes.", "Faces sharp media scrutiny after a chaotic U.S. Open win over Jimmy Connors.", "Gil steadily rebuilds Andre's conditioning and emotional resilience.", "Gil tells Andre he finally feels where he belongs, sealing a lifelong surrogate-father bond."], "key_takeaway": "Gil Reyes enters the story and becomes its quiet center — eventually appearing on more pages (117) than any other figure in the book.", "quote_ids": [], "active_people": ["Gil Reyes", "Nick Bollettieri", "Mike Agassi", "Perry Rogers"], "active_themes": ["School \u0026 Legacy", "The Father \u0026 The Dragon", "Grand Slams \u0026 Rankings", "Love \u0026 Chosen Family"], "years_mentioned": [1989]}, {"id": "ch-11", "section_label": "Ch. 11", "title": "Building the Team \u0026 Reaching for a Star", "era": "Fame \u0026 Image", "start_page": 141, "end_page": 148, "page_range": "p. 141–148", "summary": "Because tennis is the loneliest sport, Andre surrounds himself off the court with a tight-knit entourage, each with a role, while buying flashy Corvettes and navigating the fallout of the Canon slogan. When the press mocks him for 'Image Is Everything,' Gil comforts him without judgment, telling him plainly: 'You can stand on my shoulders while you're looking for that star.'", "key_events": ["Assembles a protective off-court circle to counter the loneliness of the tour.", "Reels from relentless media ridicule over the 'Image Is Everything' ad.", "Gil defends him, reminding him advertisers exploited a teenager.", "Gil promises Andre he can stand on his shoulders as long as he needs."], "key_takeaway": "While fame isolates Andre from the public, Gil gives him the first safe emotional foundation of his adult life.", "quote_ids": [], "active_people": ["Gil Reyes", "Mike Agassi", "Perry Rogers", "Nick Bollettieri"], "active_themes": ["Love \u0026 Chosen Family", "The Father \u0026 The Dragon", "School \u0026 Legacy", "Image, Hair \u0026 Celebrity"], "years_mentioned": [1990]}, {"id": "ch-12", "section_label": "Ch. 12", "title": "1990 French Open: Pink \u0026 The Disintegrating Wig", "era": "Fame \u0026 Image", "start_page": 149, "end_page": 155, "page_range": "p. 149–155", "summary": "At the 1990 French Open, Andre makes global headlines wearing 'Hot Lava' pink and reaches his first Grand Slam final. Beneath the bravado lies a secret crisis: he is rapidly losing his hair and wearing a custom hairpiece. The night before the final, the wig disintegrates in the shower; pinned together with twenty bobby pins by Philly, Andre plays the entire match praying it stays on his head and loses to Andrés Gómez.", "key_events": ["Makes front-page news wearing 'Hot Lava' pink in Paris at the 1990 French Open.", "His secret hairpiece falls apart in the shower the night before the final.", "Philly rigs the hairpiece with twenty bobby pins so Andre can take the court.", "Plays distracted by fear of humiliation, loses the final, and sinks into dark gloom."], "key_takeaway": "The disintegrating wig is the ultimate symbol of the 1990–1995 identity gap: glamorous icon outside, terrified impostor inside.", "quote_ids": ["q-hairpiece"], "active_people": ["Gil Reyes", "Nick Bollettieri", "Mike Agassi", "Pete Sampras"], "active_themes": ["Image, Hair \u0026 Celebrity", "The Father \u0026 The Dragon", "Grand Slams \u0026 Rankings", "Love \u0026 Chosen Family"], "years_mentioned": [1990]}, {"id": "ch-13", "section_label": "Ch. 13", "title": "Wendi, Heartbreak \u0026 Conquering Wimbledon 1992", "era": "Fame \u0026 Image", "start_page": 156, "end_page": 165, "page_range": "p. 156–165", "summary": "Andre settles into a relationship with Wendi and builds a flamboyant Las Vegas house, while suffering two more brutal Grand Slam final defeats — to Pete Sampras at the 1990 U.S. Open and Jim Courier at the 1991 French Open. Critics write him off as a choker. Finally, in 1992, he returns to Wimbledon — the all-white tournament he once boycotted — and upsets Goran Ivanisevic in five tense sets for his first Grand Slam title.", "key_events": ["Dates Wendi and builds an extravagant Las Vegas home.", "Loses the 1990 U.S. Open final to Sampras and the 1991 French Open final to Jim Courier.", "Decides to return to Wimbledon despite hating its rigid dress code.", "Defeats Goran Ivanisevic in five sets at Wimbledon 1992 to win his first major."], "key_takeaway": "Winning Wimbledon silences critics who called him all style, setting up the shock of Chapter 14: triumph does not fix him.", "quote_ids": ["q-wimbledon"], "active_people": ["Nick Bollettieri", "Gil Reyes", "Pete Sampras", "Mike Agassi", "Perry Rogers"], "active_themes": ["Grand Slams \u0026 Rankings", "Love \u0026 Chosen Family", "The Father \u0026 The Dragon", "School \u0026 Legacy"], "years_mentioned": [1991, 1992]}, {"id": "ch-14", "section_label": "Ch. 14", "title": "Hollow Victory, Barbra Streisand \u0026 Nick's Betrayal", "era": "Fame \u0026 Image", "start_page": 166, "end_page": 180, "page_range": "p. 166–180", "summary": "Everyone expects winning Wimbledon to transform Andre, yet he feels hollow, gains weight, and loses motivation. He forms a surprising, soulful bond with Barbra Streisand — another tortured perfectionist who understands hating what you excel at. Then, in 1993, Nick Bollettieri abruptly quits as his coach without warning, followed by a wrist injury and surgery that leave Andre reeling.", "key_events": ["Discovers that winning Wimbledon leaves his inner restlessness completely untouched.", "Shares a deep connection with Barbra Streisand over perfectionism and fame.", "Nick Bollettieri blindsides him in 1993 by ending their ten-year coaching partnership.", "Undergoes wrist surgery, fighting the anesthesia because losing control terrifies him."], "key_takeaway": "Stripped of his coach and health right after his biggest win, Andre hits his first major adult crossroads.", "quote_ids": [], "active_people": ["Gil Reyes", "Brooke Shields", "Perry Rogers", "Nick Bollettieri", "Pete Sampras"], "active_themes": ["Grand Slams \u0026 Rankings", "Image, Hair \u0026 Celebrity", "Love \u0026 Chosen Family", "School \u0026 Legacy"], "years_mentioned": [1992, 1993]}, {"id": "ch-15", "section_label": "Ch. 15", "title": "Brooke Shields, Brad Gilbert \u0026 Unseeded U.S. Open", "era": "Fame \u0026 Image", "start_page": 181, "end_page": 195, "page_range": "p. 181–195", "summary": "Two life-altering relationships begin at once: Andre starts dating actress Brooke Shields in New York, and Perry hands him Brad Gilbert's book Winning Ugly. Brad becomes his coach and revolutionizes Andre's tennis IQ — teaching him to stop chasing perfection and exploit opponents' weaknesses. That summer of 1994, Andre stuns the sport by winning the U.S. Open as the first unseeded men's champion since 1966.", "key_events": ["Begins a high-profile romance with Brooke Shields in Manhattan.", "Perry urges him to read Winning Ugly and hire its author, Brad Gilbert.", "Brad shifts Andre from perfectionist artist to pragmatic strategist.", "Wins the 1994 U.S. Open unseeded, assembling a new core team of Brooke, Brad, Perry, and Gil."], "key_takeaway": "Brad Gilbert unlocks Andre's tactical mind, proving that smart strategy beats tortured perfectionism.", "quote_ids": ["q-brad", "q-usopen94"], "active_people": ["Brad Gilbert", "Perry Rogers", "Brooke Shields", "Pete Sampras", "Nick Bollettieri"], "active_themes": ["Love \u0026 Chosen Family", "Grand Slams \u0026 Rankings", "The Father \u0026 The Dragon", "Image, Hair \u0026 Celebrity"], "years_mentioned": [1966, 1994]}, {"id": "ch-16", "section_label": "Ch. 16", "title": "Shaving His Head \u0026 Feeling Nothing at #1", "era": "Fame \u0026 Image", "start_page": 196, "end_page": 202, "page_range": "p. 196–202", "summary": "Brooke gently tells Andre to ditch the hairpiece and shave his head. Terrified of feeling naked, he finally does it — and feels instantly liberated. He wins the 1995 Australian Open in his debut there ('my first bald slam') and soon overtakes Pete Sampras to become World #1. Yet when the moment arrives, he is stunned to realize he feels nothing at all.", "key_events": ["Brooke convinces Andre to discard the hairpiece and shave his head.", "Plays Australia for the first time in 1995 and beats Sampras for the title.", "Climbs to World #1 in April 1995, fulfilling his father's lifelong demand.", "Confronts the chilling truth that reaching #1 brings zero inner peace."], "key_takeaway": "Shaving his head frees him from the wig, while reaching #1 proves external milestones cannot fill an internal void.", "quote_ids": [], "active_people": ["Pete Sampras", "Gil Reyes", "Brooke Shields", "Perry Rogers", "Mike Agassi"], "active_themes": ["Grand Slams \u0026 Rankings", "Love \u0026 Chosen Family", "The Father \u0026 The Dragon", "Image, Hair \u0026 Celebrity"], "years_mentioned": [1995]}, {"id": "ch-17", "section_label": "Ch. 17", "title": "Palermo Isolation \u0026 The 1995 Sampras Wars", "era": "Fame \u0026 Image", "start_page": 203, "end_page": 216, "page_range": "p. 203–216", "summary": "Ranked #1 in the world, Andre wanders the streets of Palermo drinking black coffee, wondering what is wrong with him. Back on tour in 1995, he battles Boris Becker at Wimbledon and engages in a classic U.S. Open final against Pete Sampras — losing to his stoic rival in a match that breaks his momentum and leaves him feeling the first quiet fractures in his relationship with Brooke.", "key_events": ["Roams Palermo alone while #1 in the world, unable to enjoy his success.", "Faces Boris Becker in a tense 1995 Wimbledon semifinal.", "Loses the 1995 U.S. Open final to Pete Sampras, ending his dominant summer streak.", "Notices growing emotional distance as he and Brooke live increasingly separate lives."], "key_takeaway": "Chapter 17 captures the peak of the memoir's irony: standing at the summit of tennis while feeling completely lost.", "quote_ids": ["q-palermo"], "active_people": ["Brooke Shields", "Brad Gilbert", "Pete Sampras", "Gil Reyes", "Perry Rogers"], "active_themes": ["Love \u0026 Chosen Family", "Grand Slams \u0026 Rankings", "Image, Hair \u0026 Celebrity", "The Father \u0026 The Dragon"], "years_mentioned": [1787, 1995]}, {"id": "ch-18", "section_label": "Ch. 18", "title": "Torn Rib, Friends Episode \u0026 Freeway Escape", "era": "Freefall", "start_page": 217, "end_page": 226, "page_range": "p. 217–226", "summary": "A torn rib cartilage suffered in Davis Cup against Mats Wilander kicks off a cascade of physical and emotional strain in early 1996. Andre explodes with jealousy on the set of Brooke's guest appearance on Friends, storms out, and drives aimlessly down the Los Angeles freeway before smashing his own trophies at home — terrified by the rage he inherited from his father.", "key_events": ["Tears rib cartilage in Davis Cup, throwing off his mechanics and confidence.", "Loses his temper during Brooke's cameo taping on Friends.", "Drives recklessly down the freeway and smashes his own trophies in a fit of rage.", "Loses early in Australia, realizing his father's anger lives inside him."], "key_takeaway": "Smashing his own trophies exposes how deeply Mike's rage and Andre's self-loathing are intertwined.", "quote_ids": [], "active_people": ["Brooke Shields", "Pete Sampras", "Perry Rogers", "Brad Gilbert", "Gil Reyes"], "active_themes": ["Love \u0026 Chosen Family", "Grand Slams \u0026 Rankings", "The Father \u0026 The Dragon", "School \u0026 Legacy"], "years_mentioned": [1989, 1996]}, {"id": "ch-19", "section_label": "Ch. 19", "title": "1996 Olympic Gold \u0026 Deepening Burnout", "era": "Freefall", "start_page": 227, "end_page": 239, "page_range": "p. 227–239", "summary": "Even as Perry presses him daily to explain what is wrong, Andre cannot articulate his exhaustion. He rallies to win Olympic gold in Atlanta in 1996 — a rare bright flash — yet immediately slips back into dread, feeling disconnected from Brooke's Hollywood world and his own career. By the end of the year, Brad urges him to pull out of the Australian Open and go home to rest.", "key_events": ["Hides his mounting depression from Perry, Gil, and Brad.", "Wins the 1996 Olympic gold medal in Atlanta.", "Feels alienated listening to Brooke rehearse television lines over the phone.", "Pulls out of the 1997 Australian Open as his motivation evaporates."], "key_takeaway": "Even an Olympic gold medal cannot slow the emotional slide once he loses his reason for playing.", "quote_ids": [], "active_people": ["Brooke Shields", "Perry Rogers", "Gil Reyes", "Brad Gilbert", "Pete Sampras"], "active_themes": ["Love \u0026 Chosen Family", "Grand Slams \u0026 Rankings", "The Father \u0026 The Dragon", "School \u0026 Legacy"], "years_mentioned": [1996]}, {"id": "ch-20", "section_label": "Ch. 20", "title": "Pacific Palisades, Wedding \u0026 Crystal Meth", "era": "Freefall", "start_page": 240, "end_page": 251, "page_range": "p. 240–251", "summary": "Andre and Brooke buy a house in Pacific Palisades he never wanted and stage a sprawling, headset-coordinated celebrity wedding in April 1997 that feels like a movie set. Lonely and spiraling, Andre accepts crystal meth ('gack') from an assistant named Slim for a brief rush of escape. Only after Brad confronts him directly about respecting himself does Andre say: 'I'm not ready for it to be over. I'm all in.'", "key_events": ["Buys a Pacific Palisades house and marries Brooke in an overwhelming celebrity wedding.", "Experiments with crystal meth ('gack') with his assistant Slim to numb his depression.", "Watches his game and ranking collapse while his marriage strains under pressure.", "Brad challenges his self-respect; Andre commits to fighting his way back."], "key_takeaway": "Hitting his lowest moral point forces an honest reckoning with Brad and sets up the rebuild of Chapter 21.", "quote_ids": [], "active_people": ["Brad Gilbert", "Brooke Shields", "Gil Reyes", "Pete Sampras", "Perry Rogers"], "active_themes": ["Love \u0026 Chosen Family", "Hatred \u0026 Compulsion", "Grand Slams \u0026 Rankings", "Image, Hair \u0026 Celebrity"], "years_mentioned": [1996, 1997]}, {"id": "ch-21", "section_label": "Ch. 21", "title": "CHANGE, Rank #141 \u0026 The Challenger Rebuild", "era": "Freefall", "start_page": 252, "end_page": 278, "page_range": "p. 252–278", "summary": "Opening with one word — CHANGE — this pivotal 27-page chapter chronicles Andre's bottoming out and rebirth. An ATP doctor calls with a failed drug test for crystal meth; terrified of losing everything, Andre writes a dishonest letter blaming a spiked soda and is spared a suspension. Plunging to world #141, he humbles himself on tiny Challenger courts in Burbank and Las Vegas, draws inspiration from meeting Nelson Mandela, and gently ends his marriage to Brooke.", "key_events": ["Learns he failed an ATP drug test and writes a shameful cover-up letter to survive.", "Falls to world #141, the lowest ranking of his adult career.", "Rebuilds from zero on minor-league Challenger courts with Gil and Brad.", "Meets Nelson Mandela, climbs back into the top ten in 1998, and parts ways with Brooke."], "key_takeaway": "Chapter 21 is the structural hinge of Open: losing his ranking is the only way tennis becomes his own choice.", "quote_ids": ["q-rank141"], "active_people": ["Brooke Shields", "Perry Rogers", "Gil Reyes", "Pete Sampras", "Brad Gilbert"], "active_themes": ["Love \u0026 Chosen Family", "School \u0026 Legacy", "Grand Slams \u0026 Rankings", "Image, Hair \u0026 Celebrity"], "years_mentioned": [1976, 1987, 1992, 1993, 1995, 1996, 1997, 1998, 1999]}, {"id": "ch-22", "section_label": "Ch. 22", "title": "San Jose \u0026 The 1999 French Open Miracle", "era": "Rebirth", "start_page": 279, "end_page": 302, "page_range": "p. 279–302", "summary": "Starting his post-divorce life in San Jose, Andre channels quiet focus into the 1999 clay season, determined to win the one Grand Slam missing from his career. At Roland Garros, he survives grueling early battles and reaches the final against Andrei Medvedev. Down two sets and six points from defeat when rain halts play, Brad's steady reminder ('Go back to the well') sparks a five-set comeback that completes the Career Grand Slam.", "key_events": ["Begins his single life in San Jose with renewed discipline and clarity.", "Grinds through brutal early rounds in Paris, including a street fight against Franco Squillari.", "Trails Andrei Medvedev by two sets in the 1999 French Open final before a rain delay.", "Rallies in five sets to win Roland Garros and complete the Career Grand Slam."], "key_takeaway": "Winning Paris on Brad's pragmatic terms proves Andre has finally mastered both his game and his nerves.", "quote_ids": ["q-paris99"], "active_people": ["Brad Gilbert", "Gil Reyes", "Brooke Shields", "Nick Bollettieri", "Pete Sampras"], "active_themes": ["Love \u0026 Chosen Family", "Grand Slams \u0026 Rankings", "The Father \u0026 The Dragon", "Image, Hair \u0026 Celebrity"], "years_mentioned": [1990, 1991, 1992, 1995, 1996, 1999]}, {"id": "ch-23", "section_label": "Ch. 23", "title": "The Concorde \u0026 Calling Stefanie Graf", "era": "Rebirth", "start_page": 303, "end_page": 314, "page_range": "p. 303–314", "summary": "Flying home on the Concorde after Paris, Brad points out the twist of destiny: Andre won the men's French Open the exact weekend Stefanie Graf won the women's title. Encouraged by Brad, Andre arranges a practice hit and soon receives a simple, life-changing phone call ('Hello? Hi. It's Stefanie.'). After reaching the 1999 Wimbledon final, he spends an afternoon swimming with Stefanie — realizing he has never been so happy to lose a race.", "key_events": ["Brad notes the symmetry of Andre and Stefanie both winning the 1999 French Open.", "Receives Stefanie's understated phone call that launches their courtship.", "Reaches the 1999 Wimbledon final against Pete Sampras.", "Races Stefanie in a pool and feels an effortless, joyful calm he has never known."], "key_takeaway": "Stefanie introduces quiet steadiness and mutual understanding, replacing the chaos of his earlier fame.", "quote_ids": ["q-paris99", "q-stefanie"], "active_people": ["Stefanie Graf", "Brad Gilbert", "Perry Rogers", "Pete Sampras", "Gil Reyes"], "active_themes": ["Love \u0026 Chosen Family", "Grand Slams \u0026 Rankings", "School \u0026 Legacy", "Image, Hair \u0026 Celebrity"], "years_mentioned": [1989, 1999, 2001, 2002]}, {"id": "ch-24", "section_label": "Ch. 24", "title": "Long-Distance Love, U.S. Open '99 \u0026 Australia 2000", "era": "Rebirth", "start_page": 315, "end_page": 320, "page_range": "p. 315–320", "summary": "Crossing continents by phone, Andre and Stefanie trade favorite songs, books, and quiet truths as their bond deepens. Stefanie flies to New York to watch him win the 1999 U.S. Open, though she stays out of his player's box to protect their privacy. Months later, Andre beats Yevgeny Kafelnikov for the 2000 Australian Open — becoming the first man since Rod Laver to reach four straight major finals.", "key_events": ["Deepens his bond with Stefanie through late-night phone calls across time zones.", "Wins the 1999 U.S. Open with Stefanie watching quietly from the stands.", "Captures the 2000 Australian Open over Kafelnikov.", "Joins Rod Laver, Don Budge, and Steffi Graf in tennis history — thrilled to share a sentence with her."], "key_takeaway": "For the first time in his life, championship tennis flows from inner happiness rather than desperation.", "quote_ids": [], "active_people": ["Stefanie Graf", "Brad Gilbert", "Pete Sampras", "Gil Reyes", "Perry Rogers"], "active_themes": ["Love \u0026 Chosen Family", "Grand Slams \u0026 Rankings", "The Father \u0026 The Dragon", "School \u0026 Legacy"], "years_mentioned": [1994, 1997, 1999, 2000]}, {"id": "ch-25", "section_label": "Ch. 25", "title": "Meeting Peter Graf \u0026 Backyard Wedding in Vegas", "era": "Rebirth", "start_page": 321, "end_page": 333, "page_range": "p. 321–333", "summary": "Andre navigates an awkward Vegas visit from Stefanie's famously intense father Peter Graf — recognizing echoes of his own father Mike. As Andre's foundation prepares to open its Las Vegas charter school for two hundred students, Stefanie becomes pregnant. Skipping celebrity spectacle altogether, they marry barefoot in their Las Vegas backyard in October 2001 with only their two mothers and three landscapers watching.", "key_events": ["Hosts Stefanie's father Peter Graf in Las Vegas, navigating shared tennis-parent scars.", "Prepares the Andre Agassi College Preparatory Academy to open in fall 2001.", "Learns Stefanie is pregnant and commits to a grounded family life in Las Vegas.", "Marries Stefanie in a quiet, private Las Vegas backyard ceremony."], "key_takeaway": "The quiet backyard wedding is the exact opposite of 1997's headset-directed spectacle, proving how completely he has changed.", "quote_ids": [], "active_people": ["Stefanie Graf", "Pete Sampras", "Mike Agassi", "Gil Reyes", "Brad Gilbert"], "active_themes": ["Love \u0026 Chosen Family", "Grand Slams \u0026 Rankings", "The Father \u0026 The Dragon", "Image, Hair \u0026 Celebrity"], "years_mentioned": [1989, 1998, 1999, 2000, 2001]}, {"id": "ch-26", "section_label": "Ch. 26", "title": "A Season of Birth and Rebirth (School \u0026 Jaden)", "era": "Rebirth", "start_page": 334, "end_page": 342, "page_range": "p. 334–342", "summary": "Weeks after his Las Vegas charter school opens its doors, his son Jaden Gil is born — giving Andre a sense of purpose far larger than tennis. Traveling with Stefanie and baby Jaden to Key Biscayne in 2002 turns the tour into family joy, while coach Darren Cahill steps in after an amicable split with Brad Gilbert. Even a final U.S. Open loss to Pete Sampras feels different now that his life off court is whole.", "key_events": ["Opens his Las Vegas charter school and welcomes son Jaden Gil within weeks.", "Travels happily with Stefanie and Jaden to Key Biscayne in 2002.", "Transitions smoothly from longtime coach Brad Gilbert to Darren Cahill.", "Faces Pete Sampras one last time in the 2002 U.S. Open final."], "key_takeaway": "Building a school for underserved kids heals the regret of dropping out in ninth grade and gives his late career deep meaning.", "quote_ids": ["q-school", "q-melbourne"], "active_people": ["Pete Sampras", "Brad Gilbert", "Stefanie Graf", "Gil Reyes"], "active_themes": ["Grand Slams \u0026 Rankings", "Love \u0026 Chosen Family", "Image, Hair \u0026 Celebrity", "School \u0026 Legacy"], "years_mentioned": [1999, 2002]}, {"id": "ch-27", "section_label": "Ch. 27", "title": "2003 Australian Open, Jaz \u0026 Hall of Fame Speech", "era": "Rebirth", "start_page": 343, "end_page": 351, "page_range": "p. 343–351", "summary": "Waking up on hotel floors from worsening back pain, Andre still summons one of his finest runs to win the 2003 Australian Open with Gil and Stefanie in his box, briefly reclaiming World #1 at thirty-three. Daughter Jaz is born later that year. In 2004, Andre delivers a moving Hall of Fame induction speech for Stefanie, calling her 'the greatest person I have ever known.'", "key_events": ["Battles worsening spine pain while still competing at the top of the game.", "Wins the 2003 Australian Open — his eighth and final Grand Slam title.", "Welcomes daughter Jaz Elle with Stefanie in Las Vegas.", "Inducts Stefanie into the Tennis Hall of Fame with a deeply emotional speech."], "key_takeaway": "Even as his body begins to fail, Andre achieves his healthiest balance of excellence and gratitude.", "quote_ids": [], "active_people": ["Stefanie Graf", "Gil Reyes", "Pete Sampras"], "active_themes": ["Grand Slams \u0026 Rankings", "Love \u0026 Chosen Family", "School \u0026 Legacy", "Hatred \u0026 Compulsion"], "years_mentioned": [1996, 1997, 1998, 2002, 2003, 2004]}, {"id": "ch-28", "section_label": "Ch. 28", "title": "Retirement Talk, James Blake \u0026 Roger Federer", "era": "Rebirth", "start_page": 352, "end_page": 363, "page_range": "p. 352–363", "summary": "Everyone around him talks of retirement in 2004–2005, yet Andre keeps fighting through cortisone shots and sciatic pain because he loves competing for his family and school. At the 2005 U.S. Open, he wins an electrifying five-set quarterfinal against James Blake past 1 a.m. before falling in the final to Roger Federer — telling reporters simply: 'Most people have weaknesses. Federer has none.'", "key_events": ["Resists constant retirement rumors throughout 2004–2005.", "Works closely with Darren Cahill and Gil to manage his deteriorating back.", "Edges James Blake in a classic five-set 2005 U.S. Open night quarterfinal.", "Reaches his final Grand Slam final at age 35, losing to Roger Federer."], "key_takeaway": "Facing Federer at thirty-five shows Andre's late-career humility and pure love of the fight.", "quote_ids": [], "active_people": ["Gil Reyes", "Stefanie Graf", "Pete Sampras", "Perry Rogers", "Brad Gilbert"], "active_themes": ["Love \u0026 Chosen Family", "Grand Slams \u0026 Rankings", "School \u0026 Legacy", "Image, Hair \u0026 Celebrity"], "years_mentioned": [2004, 2005]}, {"id": "ch-29", "section_label": "Ch. 29", "title": "2006 Farewell, Becker \u0026 The School Sky Bridge", "era": "Rebirth", "start_page": 364, "end_page": 379, "page_range": "p. 364–379", "summary": "Pulling out of Australia and the clay season in 2006 to save his spine for one last Wimbledon and U.S. Open, Andre catches the narrative back up to the opening scene. After his heroic win over Baghdatis, his back locks up completely against Benjamin Becker, ending his twenty-year career in tears to a four-minute standing ovation. In an epilogue set in 2007–2009, he watches his charter school's first graduating class cross its new sky bridge — finally free, yet still feeling a small tug to play a little longer.", "key_events": ["Announces 2006 will be his final season and bids farewell to Wimbledon.", "Catches up to the opening U.S. Open frame: beats Baghdatis, then falls to Benjamin Becker.", "Delivers a tearful goodbye speech to Arthur Ashe Stadium.", "Celebrates his charter school's first graduating class crossing the campus sky bridge in 2009."], "key_takeaway": "He never pretends to love tennis, but he closes the circle in peace — turning a childhood prison into a lasting gift for others.", "quote_ids": ["q-hate-open", "q-school"], "active_people": ["Stefanie Graf", "Gil Reyes", "Mike Agassi", "Perry Rogers"], "active_themes": ["Love \u0026 Chosen Family", "School \u0026 Legacy", "Grand Slams \u0026 Rankings", "Hatred \u0026 Compulsion"], "years_mentioned": [2000, 2006, 2007, 2009]}, {"id": "ch-ack", "section_label": "ACKNOWLEDGMENTS", "title": "J. R. Moehringer \u0026 Gratitude", "era": "Rebirth", "start_page": 380, "end_page": 385, "page_range": "p. 380–385", "summary": "Andre credits Pulitzer-winning writer J. R. Moehringer for helping him shape his memories into a candid, novelistic voice without flinching from his worst mistakes. He thanks Gil, Perry, Brad, Darren, his family, and his students — reflecting on the mistakes he hopes his children will avoid.", "key_events": ["Credits collaborator J. R. Moehringer for encouraging him to put his full story on paper.", "Thanks his inner circle (Gil, Perry, Brad, Darren, Stefanie, and his family).", "Reflects honestly on owning his mistakes so his children can learn from them."], "key_takeaway": "Acknowledging Moehringer openly explains why Open reads with the pacing and emotional craft of a novel.", "quote_ids": [], "active_people": ["Stefanie Graf", "Nick Bollettieri", "Mike Agassi", "Gil Reyes", "Brooke Shields"], "active_themes": ["School \u0026 Legacy", "Love \u0026 Chosen Family", "Image, Hair \u0026 Celebrity", "Grand Slams \u0026 Rankings"], "years_mentioned": [1970, 2006, 2009]}], "discussion_prompts": [{"id": "p1", "question": "Open starts in 2006 with Agassi admitting he hates tennis before rewinding to age seven. How does knowing the ending change how you judge his teenage rebellion?", "anchor_chapter": "THE END", "anchor_page": 6, "theme": "Structure"}, {"id": "p2", "question": "By raw page count, Gil Reyes appears on more pages (117) than Andre's father (89), Brad Gilbert (88), or Brooke Shields (77). Why is Gil the quiet center of the book?", "anchor_chapter": "THE END", "anchor_page": 7, "theme": "Chosen Family"}, {"id": "p3", "question": "During 1990–1995, Agassi reaches world #1 while secretly hiding a disintegrating hairpiece. Where else in the memoir does 'Image Is Everything' invert its meaning?", "anchor_chapter": "Ch. 12", "anchor_page": 150, "theme": "Identity"}, {"id": "p4", "question": "Agassi treats hitting rank #141 and failing a drug test as the moment he finally chooses tennis for himself. Can someone only own a talent after losing it?", "anchor_chapter": "Ch. 21", "anchor_page": 257, "theme": "Turning Point"}, {"id": "p5", "question": "Las Vegas starts as the site of the backyard 'dragon' yet ends up as the home of his charter school and family (80 pages total). Why does he reclaim his hometown instead of leaving it?", "anchor_chapter": "Ch. 26", "anchor_page": 334, "theme": "Geography \u0026 Home"}, {"id": "p6", "question": "J. R. Moehringer helped shape Agassi's voice. Which scenes feel most cinematic, and does knowing it was co-crafted change how you read its honesty?", "anchor_chapter": "ACKNOWLEDGMENTS", "anchor_page": 380, "theme": "Craft \u0026 Ghostwriting"}], "lens_config": {"featured_lens": "storymap", "enabled_lenses": ["storymap", "themes", "cast", "dualtrack"], "accent": "#c85a32", "accent_soft": "#f5dfd5", "accent2": "#2c6e49", "accent2_soft": "#dcece2", "ocean": "#eaf1f4", "dual_axis_labels": ["Public Tennis Height", "Inner Alignment"], "dual_gap_years": [1990, 1995], "dual_gap_label": "WIDEST IDENTITY GAP"}, "stats": {"total_pages": 385, "sections_detected": 31, "zero_year_sections": 5, "quotes_total": 18, "quotes_verified": 18, "places_mapped": 10, "people_tracked": 8, "themes_tracked": 6, "top_person": "Gil Reyes", "top_place": "Las Vegas"}};
+
+const LANDMASSES = [
+  [[-168,66],[-158,70],[-140,70],[-124,69],[-110,68],[-95,68],[-84,64],[-78,61],[-64,59],[-56,52],[-60,46],[-67,44],[-70,41],[-75,38],[-76,35],[-81,30],[-80,25],[-83,28],[-89,29],[-97,26],[-97,21],[-90,21],[-87,16],[-83,10],[-79,9],[-84,10],[-92,15],[-105,20],[-110,24],[-114,31],[-118,34],[-122,38],[-124,42],[-124,48],[-130,54],[-138,59],[-152,60],[-162,56],[-166,60]],
+  [[-52,60],[-42,61],[-30,68],[-20,76],[-25,82],[-48,82],[-64,76],[-56,68]],
+  [[-79,9],[-74,11],[-62,10],[-51,1],[-44,-3],[-35,-6],[-38,-14],[-41,-22],[-48,-26],[-54,-34],[-62,-39],[-66,-45],[-68,-54],[-73,-53],[-75,-45],[-72,-35],[-71,-20],[-81,-5],[-78,2]],
+  [[-6,50],[1,51],[2,53],[-1,55],[-2,58],[-6,58],[-5,54]],
+  [[-10,51.5],[-6,52],[-6,55],[-10,54]],
+  [[-9,37],[-9,43],[-2,43],[-5,48],[2,51],[6,53],[9,55],[11,58],[5,61],[10,65],[18,69],[28,71],[32,69],[28,60],[22,60],[20,55],[14,54],[24,47],[29,41],[24,37],[20,40],[16,40],[18,41],[14,42],[12,45],[9,44],[5,43],[3,42],[-1,38],[-5,36]],
+  [[9,44],[13,44],[16,41],[18,40],[16,38],[15,38],[13,41],[10,43]],
+  [[-17,15],[-13,28],[-6,35],[3,37],[10,37],[11,33],[25,32],[32,31],[36,24],[43,12],[51,11],[45,2],[40,-10],[35,-24],[28,-33],[19,-35],[15,-26],[12,-16],[9,-1],[9,4],[2,6],[-8,5],[-15,11]],
+  [[29,41],[36,41],[41,42],[44,47],[52,55],[66,68],[85,73],[110,74],[138,71],[168,66],[162,59],[142,54],[136,45],[129,40],[126,35],[122,38],[121,31],[120,23],[110,20],[108,16],[104,10],[100,6],[98,14],[92,22],[86,21],[80,8],[73,19],[68,24],[60,25],[56,26],[48,30],[42,15],[35,29],[36,36]],
+  [[130,31],[133,34],[137,35],[141,38],[141,41],[145,44],[141,43],[139,38],[135,35],[130,33]],
+  [[96,5],[105,-6],[115,-8],[114,-7],[103,1]],
+  [[109,1],[118,5],[118,-3],[111,-3]],
+  [[114,-22],[123,-17],[131,-12],[136,-12],[142,-11],[146,-19],[153,-26],[150,-37],[141,-38],[136,-35],[128,-32],[115,-34],[113,-26]],
+  [[167,-46],[174,-41],[178,-37],[174,-35],[172,-41]]
+];
+
+const LENS_LABELS = {
+  storymap: "StoryMap Atlas",
+  themes: "Theme Pulse & Pacing",
+  cast: "Cast & Orbit",
+  dualtrack: "Dual-Track Arc"
+};
+
+const QUOTE_BY_ID = Object.fromEntries(REPORT.quotes.map(q => [q.id, q]));
+
+let activePage = "overview";
+let activeLens = REPORT.lens_config.featured_lens || REPORT.lens_config.enabled_lenses[0] || "storymap";
+let activeStopIdx = 0;
+let zoomMode = "book";
+let activeSectionIdx = 0;
+let activePersonIdx = 0;
+let activeArcIdx = 0;
+let activeQuoteTheme = "All";
+let activeQuoteQuery = "";
+let activeChapterEra = "All";
+let activeChapterQuery = "";
+let activeChapterId = (REPORT.chapter_summaries && REPORT.chapter_summaries[0]) ? REPORT.chapter_summaries[0].id : null;
+let chapterViewMode = "reader"; // 'reader' | 'all'
+
+function esc(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function rawProject(lon, lat) {
+  return [((lon + 180) / 360) * 1000, ((90 - lat) / 180) * 500];
+}
+
+function computeViewBox(places, mode, stopIdx) {
+  if (!places.length) return [0, 0, 1000, 500];
+  if (mode === "stop") {
+    const s = places[stopIdx] || places[0];
+    const [cx, cy] = rawProject(s.lon, s.lat);
+    const w = 175, h = 92;
+    return [Math.max(0, Math.min(1000 - w, cx - w / 2)), Math.max(0, Math.min(500 - h, cy - h / 2)), w, h];
+  }
+  const pts = places.map(p => rawProject(p.lon, p.lat));
+  let minX = Math.min(...pts.map(p => p[0]));
+  let maxX = Math.max(...pts.map(p => p[0]));
+  let minY = Math.min(...pts.map(p => p[1]));
+  let maxY = Math.max(...pts.map(p => p[1]));
+  const padX = Math.max(45, (maxX - minX) * 0.16);
+  const padY = Math.max(30, (maxY - minY) * 0.25);
+  minX = Math.max(0, minX - padX);
+  maxX = Math.min(1000, maxX + padX);
+  minY = Math.max(8, minY - padY);
+  maxY = Math.min(492, maxY + padY);
+  let w = maxX - minX, h = maxY - minY;
+  const ratio = 760 / 400;
+  if (w / h < ratio) {
+    const nw = h * ratio;
+    minX = Math.max(0, minX - (nw - w) / 2);
+    w = Math.min(1000 - minX, nw);
+  } else {
+    const nh = w / ratio;
+    minY = Math.max(0, minY - (nh - h) / 2);
+    h = Math.min(500 - minY, nh);
+  }
+  return [minX, minY, w, h];
+}
+
+function switchPage(pageId) {
+  const pages = ["overview", "atlas", "chapters", "quotes", "discussion"];
+  if (!pages.includes(pageId)) return;
+  activePage = pageId;
+  pages.forEach(p => {
+    document.getElementById("page-" + p).classList.toggle("hidden", p !== pageId);
+    const tab = document.getElementById("page-tab-" + p);
+    if (tab) {
+      tab.classList.toggle("active", p === pageId);
+      tab.setAttribute("aria-selected", String(p === pageId));
+    }
+  });
+  if (pageId === "atlas") switchLens(activeLens);
+  if (pageId === "chapters") renderChapterGuide();
+  if (pageId === "quotes") renderQuotes();
+  if (pageId === "discussion") renderPrompts();
+  window.scrollTo(0, 0);
+}
+
+function renderSwitcher() {
+  const el = document.getElementById("lens-switcher");
+  el.innerHTML = REPORT.lens_config.enabled_lenses.map((id, idx) => `
+    <button class="lens-btn ${id === activeLens ? 'active' : ''}" role="tab" aria-selected="${id === activeLens}" onclick="switchLens('${id}')">
+      <span class="kbd">${idx + 1}</span> ${esc(LENS_LABELS[id] || id)}
+    </button>
+  `).join("");
+}
+
+function switchLens(id) {
+  if (!REPORT.lens_config.enabled_lenses.includes(id)) return;
+  activeLens = id;
+  ["storymap", "themes", "cast", "dualtrack"].forEach(l => {
+    document.getElementById("lens-" + l).classList.toggle("hidden", l !== id);
+  });
+  renderSwitcher();
+  if (id === "storymap") renderStoryMap();
+  if (id === "themes") renderThemes();
+  if (id === "cast") renderCast();
+  if (id === "dualtrack") renderDualTrack();
+}
+
+function setZoomMode(mode) {
+  zoomMode = mode;
+  document.getElementById("btn-fit-book").classList.toggle("active", mode === "book");
+  document.getElementById("btn-fit-stop").classList.toggle("active", mode === "stop");
+  renderStoryMap();
+}
+
+function stepStop(delta) {
+  if (!REPORT.places.length) return;
+  activeStopIdx = (activeStopIdx + delta + REPORT.places.length) % REPORT.places.length;
+  renderStoryMap();
+}
+
+function selectStop(idx) {
+  activeStopIdx = idx;
+  renderStoryMap();
+}
+
+function renderStoryMap() {
+  const places = REPORT.places;
+  const svg = document.getElementById("storymap-svg");
+  const [vx, vy, vw, vh] = computeViewBox(places, zoomMode, activeStopIdx);
+  svg.setAttribute("viewBox", `${vx.toFixed(1)} ${vy.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}`);
+  const scale = vw / 760;
+
+  const activePlace = places[activeStopIdx];
+  document.getElementById("bounds-badge").textContent = activePlace && zoomMode === "stop"
+    ? `Focused: ${activePlace.city}, ${activePlace.region}`
+    : `Auto-framed to ${places.length} mapped places`;
+
+  let html = "";
+  for (let lon = -150; lon <= 150; lon += 30) {
+    const [x] = rawProject(lon, 0);
+    html += `<line x1="${x}" y1="0" x2="${x}" y2="500" stroke="#d8e3e7" stroke-width="${(0.8 * scale).toFixed(2)}" />`;
+  }
+  for (let lat = -60; lat <= 60; lat += 30) {
+    const [, y] = rawProject(0, lat);
+    html += `<line x1="0" y1="${y}" x2="1000" y2="${y}" stroke="#d8e3e7" stroke-width="${(0.8 * scale).toFixed(2)}" />`;
+  }
+
+  LANDMASSES.forEach(poly => {
+    const pts = poly.map(([lon, lat]) => rawProject(lon, lat).map(v => v.toFixed(1)).join(",")).join(" ");
+    html += `<polygon points="${pts}" fill="var(--land)" stroke="var(--land-stroke)" stroke-width="${(0.9 * scale).toFixed(2)}" stroke-linejoin="round" />`;
+  });
+
+  for (let i = 0; i < places.length - 1; i++) {
+    const [x1, y1] = rawProject(places[i].lon, places[i].lat);
+    const [x2, y2] = rawProject(places[i + 1].lon, places[i + 1].lat);
+    const mx = (x1 + x2) / 2;
+    const my = (y1 + y2) / 2 - Math.min(34 * scale, Math.hypot(x2 - x1, y2 - y1) * 0.16);
+    const isLeg = i === activeStopIdx - 1;
+    html += `<path d="M ${x1.toFixed(1)} ${y1.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}"
+      fill="none" stroke="${isLeg ? 'var(--accent)' : '#7d7365'}"
+      stroke-width="${((isLeg ? 2.6 : 1.35) * scale).toFixed(2)}"
+      stroke-dasharray="${isLeg ? '0' : (4 * scale).toFixed(1) + ' ' + (4 * scale).toFixed(1)}"
+      opacity="${isLeg ? 0.95 : 0.6}" />`;
+  }
+
+  const placedLabels = [];
+  places.forEach((p, idx) => {
+    const [x, y] = rawProject(p.lon, p.lat);
+    const act = idx === activeStopIdx;
+    const r = Math.max(4.5, Math.min(13, 3.8 + Math.sqrt(Math.max(1, p.page_mentions)) * 0.95)) * scale;
+    let labelY = y - r - 4 * scale;
+    const collision = placedLabels.some(pt => Math.abs(pt[0] - x) < 58 * scale && Math.abs(pt[1] - labelY) < 16 * scale);
+    if (collision) {
+      labelY = y + r + 12 * scale;
+    }
+    placedLabels.push([x, labelY]);
+
+    html += `<g style="cursor:pointer" onclick="selectStop(${idx})">`;
+    if (act) html += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r * 1.65).toFixed(1)}" fill="var(--accent)" opacity="0.22" />`;
+    html += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}"
+      fill="${act ? 'var(--accent)' : 'var(--accent2)'}"
+      stroke="${act ? '#1c2220' : '#fffdf8'}" stroke-width="${((act ? 2.4 : 1.6) * scale).toFixed(2)}" />`;
+    html += `<text x="${x.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle"
+      font-size="${((act ? 11.5 : 10) * scale).toFixed(1)}" font-weight="${act ? 800 : 600}"
+      fill="#1c2220" stroke="var(--ocean)" stroke-width="${(3.2 * scale).toFixed(2)}" paint-order="stroke">${p.order}. ${esc(p.city)}</text>`;
+    html += `</g>`;
+  });
+  svg.innerHTML = html;
+
+  document.getElementById("stop-counter").textContent = places.length ? `Stop ${activeStopIdx + 1} of ${places.length}` : "No places";
+  const stream = document.getElementById("story-stream");
+  stream.innerHTML = places.map((p, idx) => {
+    const q = QUOTE_BY_ID[p.quote_id];
+    const cite = q ? `${q.chapter_label} · p. ${q.page}` : p.year_label;
+    return `
+      <button class="story-card ${idx === activeStopIdx ? 'active' : ''}" onclick="selectStop(${idx})">
+        <div class="sc-meta">
+          <span>#${p.order} · ${esc(p.city)} (${esc(p.year_label)})</span>
+          <span class="cite-chip">${esc(cite)} · ${p.page_mentions} pp</span>
+        </div>
+        <h4>${esc(p.title)}</h4>
+        ${q ? `<blockquote>“${esc(q.text)}”</blockquote>` : ""}
+        <p>${esc(p.summary)}</p>
+      </button>
+    `;
+  }).join("");
+
+  const activeEl = stream.children[activeStopIdx];
+  if (activeEl) activeEl.scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+
+function selectSection(idx) {
+  activeSectionIdx = idx;
+  renderThemes();
+}
+
+function renderThemes() {
+  const sections = REPORT.sections;
+  const totalPages = sections.reduce((s, x) => s + x.page_count, 0) || 1;
+  document.getElementById("pacing-strip").innerHTML = sections.map((s, idx) => {
+    const hasYears = s.years_mentioned.length > 0;
+    const bg = hasYears ? "var(--accent)" : "#7b8481";
+    const pct = (s.page_count / totalPages) * 100;
+    const shortLbl = pct >= 4.2 ? s.label.slice(0, 3) : "";
+    return `<button class="sec-bar ${idx === activeSectionIdx ? 'selected' : ''}"
+      style="flex:${pct.toFixed(2)} 1 0; background:${bg};"
+      title="${esc(s.label)} (p. ${s.start_page}–${s.end_page})"
+      onclick="selectSection(${idx})">${esc(shortLbl)}</button>`;
+  }).join("");
+
+  document.getElementById("theme-rows").innerHTML = REPORT.themes.map(t => {
+    const maxD = Math.max(0.05, ...t.section_densities);
+    const cells = t.section_densities.map((d, idx) => {
+      const h = Math.max(12, Math.round((d / maxD) * 100));
+      const op = d === 0 ? 0.12 : (0.35 + (d / maxD) * 0.65).toFixed(2);
+      return `<div class="heat-cell" style="height:${h}%; background:${esc(t.color)}; opacity:${op}; ${idx === activeSectionIdx ? 'outline:1.5px solid #1c2220;' : ''}"
+        title="${esc(sections[idx].label)}: ${t.section_counts[idx]} pages"
+        onclick="selectSection(${idx})"></div>`;
+    }).join("");
+    return `
+      <div class="theme-row">
+        <div class="theme-info">
+          <strong>${esc(t.name)}</strong>
+          <span>${esc(t.description)}</span>
+        </div>
+        <div class="heat-strip">${cells}</div>
+        <div class="theme-total">${t.total_pages} pp</div>
+      </div>
+    `;
+  }).join("");
+
+  const sec = sections[activeSectionIdx] || sections[0];
+  if (sec) {
+    const years = sec.years_mentioned.length ? sec.years_mentioned.join(", ") : "No explicit 4-digit years (age/scene anchored)";
+    const hits = REPORT.themes.map(t => `<b>${esc(t.name)}</b>: ${t.section_counts[activeSectionIdx] || 0} pp`).join(" · ");
+    document.getElementById("section-readout").innerHTML =
+      `<strong>Section ${esc(sec.label)}</strong> (p. ${sec.start_page}–${sec.end_page}, ${sec.page_count} pages) — Years: ${esc(years)}<br /><span style="color:var(--muted);">${hits}</span>`;
+  }
+}
+
+function selectPerson(idx) {
+  activePersonIdx = idx;
+  renderCast();
+}
+
+function renderCast() {
+  const people = [...REPORT.people].sort((a, b) => b.total_pages - a.total_pages);
+  const maxP = Math.max(1, ...people.map(p => p.total_pages));
+  document.getElementById("cast-list").innerHTML = people.map((p, idx) => {
+    const pct = Math.round((p.total_pages / maxP) * 100);
+    const maxD = Math.max(0.05, ...p.section_densities);
+    const spark = p.section_densities.map(d => {
+      const h = Math.max(15, Math.round((d / maxD) * 100));
+      const op = d === 0 ? 0.14 : 0.85;
+      return `<i style="height:${h}%; background:${esc(p.color)}; opacity:${op};"></i>`;
+    }).join("");
+    return `
+      <button class="cast-row ${idx === activePersonIdx ? 'active' : ''}" onclick="selectPerson(${idx})">
+        <div class="cast-name">
+          <strong>${esc(p.name)}</strong>
+          <span>${esc(p.role)} · ${p.start_year}–${p.end_year}</span>
+        </div>
+        <div>
+          <div class="bar-bg"><div class="bar-fg" style="width:${pct}%; background:${esc(p.color)};"></div></div>
+          <div class="mini-spark">${spark}</div>
+        </div>
+        <div style="text-align:right; font-size:12.5px; font-weight:800;">${p.total_pages} pp</div>
+      </button>
+    `;
+  }).join("");
+
+  const person = people[activePersonIdx] || people[0];
+  if (person) {
+    const q = QUOTE_BY_ID[person.quote_id];
+    document.getElementById("cast-cite").textContent = q
+      ? `${person.relation_type} · ${q.chapter_label} · p. ${q.page}`
+      : person.relation_type;
+    document.getElementById("cast-title").textContent = `${person.name} (${person.total_pages} pages)`;
+    document.getElementById("cast-quote").textContent = q ? `“${q.text}”` : "";
+    document.getElementById("cast-summary").textContent = person.summary;
+  }
+}
+
+function selectArc(idx) {
+  activeArcIdx = idx;
+  renderDualTrack();
+}
+
+function renderDualTrack() {
+  const pts = REPORT.arc_points;
+  const labels = REPORT.lens_config.dual_axis_labels;
+  document.getElementById("dual-title").textContent = `${labels[0]} vs. ${labels[1]}`;
+  document.getElementById("dual-legend").innerHTML =
+    `<span style="color:var(--accent); font-weight:700;">● ${esc(labels[0])}</span> &nbsp;·&nbsp; <span style="color:var(--accent2); font-weight:700;">● ${esc(labels[1])}</span>`;
+
+  const svg = document.getElementById("dual-svg");
+  if (!pts.length) { svg.innerHTML = ""; return; }
+  const W = 700, H = 330, padL = 42, padR = 24, padT = 36, padB = 38;
+  const minY = Math.min(...pts.map(p => p.year));
+  const maxY = Math.max(...pts.map(p => p.year));
+  const xOf = yr => padL + ((yr - minY) / Math.max(1, maxY - minY)) * (W - padL - padR);
+  const yOf = v => padT + ((100 - v) / 100) * (H - padT - padB);
+
+  const p1 = pts.map(p => [xOf(p.year), yOf(p.primary_score)]);
+  const p2 = pts.map(p => [xOf(p.year), yOf(p.secondary_score)]);
+  const line = arr => arr.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(" ");
+
+  let html = "";
+  [0, 25, 50, 75, 100].forEach(v => {
+    const y = yOf(v);
+    html += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e7e0d2" />`;
+    html += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#7a827d">${v}</text>`;
+  });
+
+  if (REPORT.lens_config.dual_gap_years) {
+    const [g1, g2] = REPORT.lens_config.dual_gap_years;
+    const x1 = xOf(g1), x2 = xOf(g2);
+    html += `<rect x="${x1}" y="${padT}" width="${x2 - x1}" height="${H - padT - padB}" fill="var(--gold-soft)" opacity="0.65" rx="6" />`;
+    html += `<text x="${(x1 + x2) / 2}" y="18" text-anchor="middle" font-size="10.5" font-weight="800" fill="#9a6f18">${esc(REPORT.lens_config.dual_gap_label)}</text>`;
+  }
+
+  html += `<path d="${line(p1)}" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" />`;
+  html += `<path d="${line(p2)}" fill="none" stroke="var(--accent2)" stroke-width="3" stroke-linecap="round" />`;
+
+  let lastLabelX = -999;
+  pts.forEach((p, idx) => {
+    const x = xOf(p.year), y1 = yOf(p.primary_score), y2 = yOf(p.secondary_score);
+    const act = idx === activeArcIdx;
+    const showLabel = act || idx === 0 || idx === pts.length - 1 || (x - lastLabelX >= 36);
+    if (showLabel) lastLabelX = x;
+    html += `<g style="cursor:pointer" onclick="selectArc(${idx})">
+      <line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="${act ? '#1c2220' : '#cfc5b4'}" stroke-width="${act ? 2 : 1}" stroke-dasharray="2 2" />
+      <circle cx="${x}" cy="${y1}" r="${act ? 7 : 4.5}" fill="var(--accent)" stroke="#fff" stroke-width="2" />
+      <circle cx="${x}" cy="${y2}" r="${act ? 7 : 4.5}" fill="var(--accent2)" stroke="#fff" stroke-width="2" />
+      ${showLabel ? `<text x="${x}" y="${H - 12}" text-anchor="middle" font-size="11" font-weight="${act ? 800 : 500}" fill="${act ? '#1c2220' : '#5b6460'}">${esc(p.label)}</text>` : ""}
+    </g>`;
+  });
+  svg.innerHTML = html;
+
+  const beat = pts[activeArcIdx] || pts[0];
+  const q = QUOTE_BY_ID[beat.quote_id];
+  document.getElementById("dual-cite").textContent = q
+    ? `${beat.label} · ${q.chapter_label} · p. ${q.page}`
+    : beat.label;
+  document.getElementById("dual-beat-title").textContent = beat.title;
+  document.getElementById("dual-quote").textContent = q ? `“${q.text}”` : "";
+  document.getElementById("dual-note").textContent = q ? q.note : "";
+}
+
+function setChapterEra(era) {
+  activeChapterEra = era;
+  renderChapterGuide();
+}
+
+function setChapterQuery(q) {
+  activeChapterQuery = q.trim().toLowerCase();
+  renderChapterGuide();
+}
+
+function setChapterView(mode) {
+  chapterViewMode = mode;
+  document.getElementById("btn-ch-reader").classList.toggle("active", mode === "reader");
+  document.getElementById("btn-ch-all").classList.toggle("active", mode === "all");
+  renderChapterGuide();
+}
+
+function selectChapter(id) {
+  activeChapterId = id;
+  renderChapterGuide();
+}
+
+function stepChapter(delta, filteredIds) {
+  if (!filteredIds.length) return;
+  const idx = Math.max(0, filteredIds.indexOf(activeChapterId));
+  activeChapterId = filteredIds[(idx + delta + filteredIds.length) % filteredIds.length];
+  renderChapterGuide();
+}
+
+function renderChapterDossierCard(c, navHtml) {
+  const quotes = (c.quote_ids || []).map(qid => QUOTE_BY_ID[qid]).filter(Boolean);
+  const yearsText = (c.years_mentioned && c.years_mentioned.length)
+    ? `Years in text: ${c.years_mentioned.join(", ")}`
+    : "No explicit 4-digit years (age/scene anchored)";
+  return `
+    <article class="chapter-dossier">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+        <span class="ch-sec-pill">${esc(c.section_label)}</span>
+        <span class="cite-chip">${esc(c.era)} · ${esc(c.page_range)}</span>
+      </div>
+      <h3 class="ch-dossier-title">${esc(c.title)}</h3>
+      <div style="font-size:12px; color:var(--muted); margin-bottom:12px;">${esc(yearsText)}</div>
+
+      <div class="ch-subhead">Summary</div>
+      <p class="ch-summary">${esc(c.summary)}</p>
+
+      ${c.key_events && c.key_events.length ? `
+        <div class="ch-subhead">Key Moments</div>
+        <ul class="ch-events">${c.key_events.map(ev => `<li>${esc(ev)}</li>`).join("")}</ul>
+      ` : ""}
+
+      ${(c.active_people && c.active_people.length) || (c.active_themes && c.active_themes.length) ? `
+        <div class="ch-subhead">Computed from Text · Figures &amp; Themes Active Here</div>
+        <div class="ch-meta-pills">
+          ${(c.active_people || []).map(p => `<span class="cite-chip">Figure: ${esc(p)}</span>`).join("")}
+          ${(c.active_themes || []).map(t => `<span class="cite-chip">Theme: ${esc(t)}</span>`).join("")}
+        </div>
+      ` : ""}
+
+      <div class="ch-takeaway">
+        <strong>Why It Matters</strong>
+        ${esc(c.key_takeaway)}
+      </div>
+
+      ${quotes.length ? `
+        <div class="ch-subhead">Verified Chapter Quotes</div>
+        <div class="ch-quotes-wrap">
+          ${quotes.map(q => `
+            <blockquote class="ch-quote">
+              “${esc(q.text)}”
+              <div style="margin-top:7px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span class="cite-chip">${esc(q.chapter_label)} · p. ${q.page}</span>
+                <button class="copy-btn" onclick="copyQuote('${esc(q.id)}', this)">Copy</button>
+              </div>
+            </blockquote>
+          `).join("")}
+        </div>
+      ` : ""}
+
+      ${navHtml || ""}
+    </article>
+  `;
+}
+
+function renderChapterGuide() {
+  const items = REPORT.chapter_summaries || [];
+  const secEl = document.getElementById("chapter-guide-section");
+  if (!items.length) {
+    secEl.classList.add("hidden");
+    return;
+  }
+  secEl.classList.remove("hidden");
+
+  const eras = ["All", ...Array.from(new Set(items.map(c => c.era)))];
+  document.getElementById("chapter-era-filters").innerHTML = eras.map(e => `
+    <button class="btn-sm ${e === activeChapterEra ? 'active' : ''}" onclick="setChapterEra('${esc(e)}')">${esc(e)}</button>
+  `).join("");
+
+  const filtered = items.filter(c => {
+    if (activeChapterEra !== "All" && c.era !== activeChapterEra) return false;
+    if (!activeChapterQuery) return true;
+    const hay = [
+      c.section_label, c.title, c.era, c.summary, c.key_takeaway,
+      ...(c.key_events || []), ...(c.active_people || []), ...(c.active_themes || [])
+    ].join(" ").toLowerCase();
+    return hay.includes(activeChapterQuery);
+  });
+
+  const mount = document.getElementById("chapter-guide-mount");
+  if (!filtered.length) {
+    mount.innerHTML = `<p style="color:var(--muted); font-size:13px;">No matching chapters.</p>`;
+    return;
+  }
+
+  if (chapterViewMode === "all") {
+    mount.innerHTML = `<div class="chapter-all-list">${filtered.map(c => renderChapterDossierCard(c, "")).join("")}</div>`;
+    return;
+  }
+
+  if (!filtered.some(c => c.id === activeChapterId)) {
+    activeChapterId = filtered[0].id;
+  }
+  const curIdx = filtered.findIndex(c => c.id === activeChapterId);
+  const current = filtered[curIdx] || filtered[0];
+  const idsJson = JSON.stringify(filtered.map(c => c.id));
+
+  const dirHtml = filtered.map(c => `
+    <button class="dir-item ${c.id === current.id ? 'active' : ''}" onclick="selectChapter('${esc(c.id)}')">
+      <div class="dir-top">
+        <span>${esc(c.section_label)}</span>
+        <span>${esc(c.page_range)}</span>
+      </div>
+      <div class="dir-title">${esc(c.title)}</div>
+    </button>
+  `).join("");
+
+  const navHtml = `
+    <div class="ch-nav-foot">
+      <button class="btn-sm" onclick='stepChapter(-1, ${idsJson})'>← Previous</button>
+      <span style="font-size:12px; color:var(--muted); font-weight:700;">${curIdx + 1} of ${filtered.length}</span>
+      <button class="btn-sm" onclick='stepChapter(1, ${idsJson})'>Next →</button>
+    </div>
+  `;
+
+  mount.innerHTML = `
+    <div class="chapter-shell">
+      <div class="chapter-dir" aria-label="Chapter directory">${dirHtml}</div>
+      ${renderChapterDossierCard(current, navHtml)}
+    </div>
+  `;
+}
+
+function setQuoteTheme(theme) {
+  activeQuoteTheme = theme;
+  renderQuotes();
+}
+
+function setQuoteQuery(q) {
+  activeQuoteQuery = q.trim().toLowerCase();
+  renderQuotes();
+}
+
+function copyQuote(id, btn) {
+  const q = QUOTE_BY_ID[id];
+  if (!q) return;
+  const citation = `“${q.text}” — ${REPORT.book.author}, ${REPORT.book.title} (${q.chapter_label}, p. ${q.page})`;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(citation).catch(() => {});
+  }
+  const orig = btn.textContent;
+  btn.textContent = "Copied!";
+  setTimeout(() => { btn.textContent = orig; }, 1200);
+}
+
+function renderQuotes() {
+  const themes = ["All", ...Array.from(new Set(REPORT.quotes.map(q => q.theme)))];
+  document.getElementById("quote-filters").innerHTML = themes.map(t => `
+    <button class="btn-sm ${t === activeQuoteTheme ? 'active' : ''}" onclick="setQuoteTheme('${esc(t)}')">${esc(t)}</button>
+  `).join("");
+
+  const filtered = REPORT.quotes.filter(q => {
+    if (activeQuoteTheme !== "All" && q.theme !== activeQuoteTheme) return false;
+    if (!activeQuoteQuery) return true;
+    return `${q.text} ${q.note} ${q.theme} ${q.chapter_label}`.toLowerCase().includes(activeQuoteQuery);
+  });
+
+  document.getElementById("quote-grid").innerHTML = filtered.map(q => `
+    <article class="quote-card">
+      <div>
+        <blockquote>“${esc(q.text)}”</blockquote>
+        ${q.note ? `<p class="q-note" style="margin-top:8px;">${esc(q.note)}</p>` : ""}
+      </div>
+      <div class="q-foot">
+        <span class="cite-chip">${esc(q.theme)} · ${esc(q.chapter_label)} · p. ${q.page}</span>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="${q.verified ? 'verified-tag' : 'unverified-tag'}">${q.verified ? '✓ Verified' : 'Unverified'}</span>
+          <button class="copy-btn" onclick="copyQuote('${esc(q.id)}', this)">Copy</button>
+        </div>
+      </div>
+    </article>
+  `).join("") || `<p style="color:var(--muted); font-size:13px;">No matching quotes.</p>`;
+}
+
+function renderPrompts() {
+  document.getElementById("prompt-grid").innerHTML = REPORT.discussion_prompts.map((p, idx) => `
+    <article class="prompt-card">
+      <div><span class="prompt-num">${idx + 1}</span><span class="cite-chip">${esc(p.theme)}</span></div>
+      <p>${esc(p.question)}</p>
+      <div class="cite-chip">Anchor: ${esc(p.anchor_chapter)} · p. ${p.anchor_page}</div>
+    </article>
+  `).join("");
+}
+
+document.addEventListener("keydown", e => {
+  if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+  if (activePage === "atlas") {
+    const lenses = REPORT.lens_config.enabled_lenses;
+    const num = parseInt(e.key, 10);
+    if (num >= 1 && num <= lenses.length) switchLens(lenses[num - 1]);
+    if (activeLens === "storymap" && e.key === "ArrowRight") stepStop(1);
+    if (activeLens === "storymap" && e.key === "ArrowLeft") stepStop(-1);
+  }
+});
+
+switchLens(activeLens);
+renderChapterGuide();
+renderQuotes();
+renderPrompts();
+switchPage("overview");
+</script>
+</body>
+</html>
